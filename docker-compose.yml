@@ -17,12 +17,17 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-rag}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-rag}
       REDIS_URL: redis://redis:6379/0
       QDRANT_URL: http://qdrant:6333
       CORS_ORIGINS: '["http://localhost:3000"]'
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      UPLOAD_DIR: /app/uploads
     volumes:
       - ./hr_docs:/app/hr_docs:ro
+      - uploads:/app/uploads
     depends_on:
       postgres:
         condition: service_healthy
@@ -74,6 +79,7 @@ services:
     restart: unless-stopped
 
 volumes:
+  uploads:
   postgres_data:
   redis_data:
   qdrant_data:

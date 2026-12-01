@@ -1,0 +1,152 @@
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+const TOKEN_KEY = "rag_token";
+
+export type Role = string;
+
+export type Permission = { code: string; description: string | null };
+
+export type RoleInfo = {
+  id: number;
+  name: string;
+  description: string | null;
+  is_system: boolean;
+  permissions: string[];
+  user_count: number;
+};
+
+export type RoleInput = { name: string; description: string; permissions: string[] };
+
+export type User = {
+  id: number;
+  email: string;
+  full_name: string;
+  role: Role;
+  permissions: string[];
+  is_active: boolean;
+  created_at: string;
+};
+
+export type Doc = {
+  id: number;
+  title: string;
+  filename: string;
+  mime_type: string;
+  size_bytes: number;
+  uploader: { id: number; full_name: string } | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Page<T> = { items: T[]; total: number; page: number; size: number };
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
+  }
+}
+
+export function getToken(): string | null {
+  try {
+    return localStorage.getItem(TOKEN_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function setToken(token: string | null) {
+  try {
+    if (token) localStorage.setItem(TOKEN_KEY, token);
+    else localStorage.removeItem(TOKEN_KEY);
+  } catch {}
+}
+
+async function request(path: string, init: RequestInit = {}): Promise<Response> {
+  const headers = new Headers(init.headers);
+  const token = getToken();
+  if (token) headers.set("Authorization", `Bearer ${token}`);
+  if (init.body && !(init.body instanceof FormData)) {
+    headers.set("Content-Type", "application/json");
+  }
+  const res = await fetch(`${API_URL}/v1${path}`, { ...init, headers });
+  if (!res.ok) {
+    let message = res.statusText;
+    try {
+      const body = await res.json();
+      message =
+        typeof body.detail === "string"
+          ? body.detail
+          : (body.detail?.[0]?.msg ?? message);
+    } catch {}
+    if (res.status === 401) window.dispatchEvent(new Event("auth:expired"));
+    throw new ApiError(res.status, message);
+  }
+  return res;
+}
+
+async function json<T>(path: string, init?: RequestInit): Promise<T> {
+  const res = await request(path, init);
+  return res.status === 204 ? (undefined as T) : res.json();
+}
+
+export const api = {
+  login: (email: string, password: string) =>
+    json<{ access_token: string }>("/auth/login", {
+      method: "POST",
+      body: JSON.stringify({ email, password }),
+    }),
+  me: () => json<User>("/auth/me"),
+
+  listUsers: (q = "", page = 1) =>
+    json<Page<User>>(`/users?${new URLSearchParams({ q, page: String(page) })}`),
+  createUser: (body: { email: string; full_name: string; password: string; role: Role }) =>
+    json<User>("/users", { method: "POST", body: JSON.stringify(body) }),
+  updateUser: (
+    id: number,
+    body: Partial<{ full_name: string; password: string; role: Role; is_active: boolean }>,
+  ) => json<User>(`/users/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  deleteUser: (id: number) => json<void>(`/users/${id}`, { method: "DELETE" }),
+
+  listPermissions: () => json<Permission[]>("/permissions"),
+  listRoles: () => json<RoleInfo[]>("/roles"),
+  createRole: (body: RoleInput) =>
+    json<RoleInfo>("/roles", { method: "POST", body: JSON.stringify(body) }),
+  updateRole: (id: number, body: Partial<RoleInput>) =>
+    json<RoleInfo>(`/roles/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  deleteRole: (id: number) => json<void>(`/roles/${id}`, { method: "DELETE" }),
+
+  listDocs: (q = "", page = 1) =>
+    json<Page<Doc>>(`/documents?${new URLSearchParams({ q, page: String(page) })}`),
+  uploadDoc: (file: File, title?: string) => {
+    const form = new FormData();
+    form.append("file", file);
+    if (title) form.append("title", title);
+    return json<Doc>("/documents", { method: "POST", body: form });
+  },
+  renameDoc: (id: number, title: string) =>
+    json<Doc>(`/documents/${id}`, { method: "PATCH", body: JSON.stringify({ title }) }),
+  replaceDoc: (id: number, file: File) => {
+    const form = new FormData();
+    form.append("file", file);
+    return json<Doc>(`/documents/${id}`, { method: "PUT", body: form });
+  },
+  deleteDoc: (id: number) => json<void>(`/documents/${id}`, { method: "DELETE" }),
+  downloadDoc: async (doc: Doc) => {
+    const res = await request(`/documents/${doc.id}/download`);
+    const url = URL.createObjectURL(await res.blob());
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = doc.filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  },
+};
+
+export function formatBytes(n: number) {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
+export function formatDate(s: string) {
+  return new Date(s).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+}

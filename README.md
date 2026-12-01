@@ -20,6 +20,8 @@ docker compose up -d --build
 | redis      | localhost:6379                      | redis:8-alpine                |
 | qdrant     | http://localhost:6333/dashboard     | qdrant/qdrant:v1.20.2-unprivileged |
 
+Default admin login: `admin@example.com` / `admin123` (set `ADMIN_EMAIL` / `ADMIN_PASSWORD` before the first start to change it).
+
 Copy `.env.example` to `.env` to change credentials. Stop with `docker compose down` (add `-v` to wipe data).
 
 ## Run locally (without Docker)
