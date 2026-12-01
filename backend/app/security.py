@@ -48,15 +48,20 @@ def get_current_user(
     return user
 
 
-CurrentUser = Annotated[User, Depends(get_current_user)]
+def require_permission(permission: str):
+    """Dependency: the current user, if their role has `permission` (403 otherwise)."""
 
-
-def require(permission: str):
-    """Dependency that checks the current user's role has a permission."""
-
-    def checker(user: CurrentUser) -> User:
+    def checker(user: User = Depends(get_current_user)) -> User:
         if permission not in user.permissions:
             raise HTTPException(status.HTTP_403_FORBIDDEN, f"Missing permission: {permission}")
         return user
 
-    return Depends(checker)
+    return checker
+
+
+# Reusable endpoint dependencies: `user: User = can_read_documents`
+authenticated = Depends(get_current_user)
+can_read_documents = Depends(require_permission("documents:read"))
+can_write_documents = Depends(require_permission("documents:write"))
+can_manage_roles = Depends(require_permission("roles:manage"))
+can_manage_users = Depends(require_permission("users:manage"))
