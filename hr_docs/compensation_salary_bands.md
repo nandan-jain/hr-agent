@@ -1,7 +1,6 @@
 ---
 title: Compensation Structure and Salary Bands FY2026-27
 doc_id: compensation_salary_bands
-access_level: hr
 classification: confidential
 department: HR
 version: 1.0
@@ -10,8 +9,6 @@ owner: comp-ben@acme.example
 ---
 
 # Acme Technologies – Compensation Structure and Salary Bands (CONFIDENTIAL)
-
-**This document is confidential. Access is restricted to the HR and Compensation team.**
 
 ## 1. Salary Structure
 Annual CTC is made up of:

@@ -1,7 +1,6 @@
 ---
 title: New Joiner Onboarding Guide
 doc_id: onboarding_guide
-access_level: intern
 department: HR
 version: 1.4
 effective_date: 2026-03-01

@@ -1,7 +1,6 @@
 ---
 title: Employee Benefits Policy
 doc_id: benefits_policy
-access_level: employee
 department: HR
 version: 3.0
 effective_date: 2026-04-01

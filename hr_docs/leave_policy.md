@@ -1,7 +1,6 @@
 ---
 title: Leave Policy
 doc_id: leave_policy
-access_level: intern
 department: HR
 version: 3.2
 effective_date: 2026-04-01

@@ -1,7 +1,6 @@
 ---
 title: Holiday Calendar 2026
 doc_id: holiday_calendar_2026
-access_level: intern
 department: HR
 version: 1.0
 effective_date: 2026-01-01

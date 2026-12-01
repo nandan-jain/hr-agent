@@ -1,7 +1,6 @@
 ---
 title: Work From Home and Hybrid Work Policy
 doc_id: wfh_policy
-access_level: intern
 department: HR
 version: 2.0
 effective_date: 2026-01-01

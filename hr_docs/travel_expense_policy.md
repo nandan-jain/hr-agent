@@ -1,7 +1,6 @@
 ---
 title: Travel and Expense Policy
 doc_id: travel_expense_policy
-access_level: employee
 department: Finance
 version: 2.3
 effective_date: 2026-04-01

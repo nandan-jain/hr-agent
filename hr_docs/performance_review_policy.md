@@ -1,7 +1,6 @@
 ---
 title: Performance Review and Promotion Policy
 doc_id: performance_review_policy
-access_level: employee
 department: HR
 version: 2.1
 effective_date: 2026-04-01

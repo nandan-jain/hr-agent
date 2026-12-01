@@ -1,7 +1,6 @@
 ---
 title: Code of Conduct and POSH Policy
 doc_id: code_of_conduct
-access_level: intern
 department: HR
 version: 5.0
 effective_date: 2025-10-01

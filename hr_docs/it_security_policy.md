@@ -1,7 +1,6 @@
 ---
 title: IT and Security Policy
 doc_id: it_security_policy
-access_level: intern
 department: IT
 version: 4.1
 effective_date: 2026-02-15
