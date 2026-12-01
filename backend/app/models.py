@@ -1,18 +1,19 @@
 import uuid
-from datetime import datetime
 
 from sqlalchemy import (
     BigInteger,
+    Boolean,
     Column,
     DateTime,
     ForeignKey,
     String,
     Table,
+    Uuid,
     false,
     func,
     true,
 )
-from sqlalchemy.orm import Mapped, mapped_column, relationship
+from sqlalchemy.orm import mapped_column, relationship
 
 from app.db import Base
 
@@ -22,7 +23,7 @@ class UUIDModel(Base):
 
     __abstract__ = True
 
-    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid7, sort_order=-1)
+    id = mapped_column(Uuid, primary_key=True, default=uuid.uuid7, sort_order=-1)
 
 
 role_permissions = Table(
@@ -44,36 +45,35 @@ document_roles = Table(
 class Permission(UUIDModel):
     __tablename__ = "permissions"
 
-    code: Mapped[str] = mapped_column(String(64), unique=True)
-    description: Mapped[str | None] = mapped_column(String(255))
+    code = mapped_column(String(64), nullable=False, unique=True)
+    description = mapped_column(String(255), nullable=True)
 
 
 class Role(UUIDModel):
     __tablename__ = "roles"
 
-    name: Mapped[str] = mapped_column(String(32), unique=True)
-    description: Mapped[str | None] = mapped_column(String(255))
+    name = mapped_column(String(32), nullable=False, unique=True)
+    description = mapped_column(String(255), nullable=True)
     # Built-in roles can't be renamed or deleted; "admin" keeps all permissions
-    is_system: Mapped[bool] = mapped_column(default=False, server_default=false())
-    permissions: Mapped[list[Permission]] = relationship(
-        secondary=role_permissions, lazy="selectin"
-    )
+    is_system = mapped_column(Boolean, nullable=False, default=False, server_default=false())
+
+    permissions = relationship("Permission", secondary=role_permissions, lazy="selectin")
 
 
 class User(UUIDModel):
     __tablename__ = "users"
 
-    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
-    password_hash: Mapped[str] = mapped_column(String(255))
-    full_name: Mapped[str] = mapped_column(String(255))
-    role_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("roles.id"))
-    is_active: Mapped[bool] = mapped_column(default=True, server_default=true())
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    email = mapped_column(String(255), nullable=False, unique=True, index=True)
+    password_hash = mapped_column(String(255), nullable=False)
+    full_name = mapped_column(String(255), nullable=False)
+    role_id = mapped_column(Uuid, ForeignKey("roles.id"), nullable=False)
+    is_active = mapped_column(Boolean, nullable=False, default=True, server_default=true())
+    created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
     )
 
-    role: Mapped[Role] = relationship(lazy="joined")
+    role = relationship("Role", lazy="joined")
 
     @property
     def permissions(self) -> list[str]:
@@ -83,18 +83,20 @@ class User(UUIDModel):
 class Document(UUIDModel):
     __tablename__ = "documents"
 
-    title: Mapped[str] = mapped_column(String(255))
-    filename: Mapped[str] = mapped_column(String(255))
-    file_path: Mapped[str] = mapped_column(String(512))
-    mime_type: Mapped[str] = mapped_column(String(127))
-    size_bytes: Mapped[int] = mapped_column(BigInteger)
-    uploaded_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
-    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
+    title = mapped_column(String(255), nullable=False)
+    filename = mapped_column(String(255), nullable=False)
+    file_path = mapped_column(String(512), nullable=False)
+    mime_type = mapped_column(String(127), nullable=False)
+    size_bytes = mapped_column(BigInteger, nullable=False)
+    uploaded_by = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
-    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+    deleted_at = mapped_column(DateTime(timezone=True), nullable=True, index=True)
 
-    uploader: Mapped[User | None] = relationship(lazy="joined")
+    uploader = relationship("User", lazy="joined")
     # Roles allowed to see this document
-    roles: Mapped[list[Role]] = relationship(secondary=document_roles, lazy="selectin")
+    roles = relationship("Role", secondary=document_roles, lazy="selectin")

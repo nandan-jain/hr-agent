@@ -7,6 +7,7 @@
 ## Code structure (whole project)
 - Router files contain only route handlers. No DB calls or business logic in routers.
 - Each resource gets a service module (`backend/app/services/<area>.py`) with one function per operation (e.g. `list_users`, `get_user`, `update_user`). Routers only call these.
+- Model columns: no `Mapped[...]` annotations. Write `email = mapped_column(String(255), nullable=False, unique=True)` with the type and `nullable` always explicit; relationships as `role = relationship("Role", ...)`.
 - Write queries Django-style with the `objects` manager (`backend/app/orm.py`) on SQLAlchemy models, e.g. `User.objects.filter(role__name="admin").order_by("-id").first()`, `Q(...) | Q(...)`, `obj.save()`, `obj.delete()`. Don't use raw `select()` / `db.query()` in services.
 - Non-DB helpers (file handling, formatting, etc.) go in `backend/app/utils/<area>.py`.
 - Use Pydantic models for all input validation: request bodies, query params (`Annotated[Model, Query()]`) and form data (`Annotated[Model, Form()]`). Put field rules and normalization in the models, not in services.
