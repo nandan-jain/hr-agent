@@ -36,6 +36,18 @@ export default function ChatPage() {
     }
   }
 
+  async function deleteChat(chat: Chat) {
+    if (!confirm(`Delete "${chat.title}"? This can't be undone.`)) return;
+    setError(null);
+    try {
+      await api.deleteChat(chat.id);
+      if (chat.id === chatId) newChat();
+      loadChats();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not delete chat");
+    }
+  }
+
   function newChat() {
     setChatId(null);
     setMessages([]);
@@ -83,18 +95,31 @@ export default function ChatPage() {
         </Button>
         <nav className="flex-1 space-y-1 overflow-y-auto">
           {chats.map((c) => (
-            <button
+            <div
               key={c.id}
-              onClick={() => openChat(c.id)}
-              disabled={busy}
-              className={`block w-full truncate rounded-md px-3 py-2 text-left text-sm ${
+              className={`flex items-center rounded-md ${
                 c.id === chatId
                   ? "bg-neutral-200 dark:bg-neutral-800"
                   : "hover:bg-neutral-100 dark:hover:bg-neutral-900"
               }`}
             >
-              {c.title}
-            </button>
+              <button
+                onClick={() => openChat(c.id)}
+                disabled={busy}
+                className="min-w-0 flex-1 truncate px-3 py-2 text-left text-sm"
+              >
+                {c.title}
+              </button>
+              <button
+                onClick={() => deleteChat(c)}
+                disabled={busy}
+                title="Delete chat"
+                aria-label={`Delete chat "${c.title}"`}
+                className="px-2 py-2 text-neutral-400 hover:text-red-600"
+              >
+                ×
+              </button>
+            </div>
           ))}
         </nav>
       </aside>

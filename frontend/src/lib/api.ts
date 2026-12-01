@@ -146,6 +146,7 @@ export const api = {
   listChats: () => json<Chat[]>("/chats"),
   createChat: () => json<Chat>("/chats", { method: "POST" }),
   getChat: (id: string) => json<ChatDetail>(`/chats/${id}`),
+  deleteChat: (id: string) => json<void>(`/chats/${id}`, { method: "DELETE" }),
   deleteDoc: (id: string) => json<void>(`/documents/${id}`, { method: "DELETE" }),
   downloadDoc: async (doc: Doc) => {
     const res = await request(`/documents/${doc.id}/download`);

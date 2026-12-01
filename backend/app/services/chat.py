@@ -41,6 +41,10 @@ def get_chat(chat_id: UUID, user: User) -> ChatDetail:
     )
 
 
+def delete_chat(chat_id: UUID, user: User) -> None:
+    _get_chat_or_404(chat_id, user).delete()  # messages go with it (ON DELETE CASCADE)
+
+
 def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[str]:
     """Save the user's message, then return the streamed answer (saved when it finishes).
 

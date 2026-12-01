@@ -28,6 +28,11 @@ def get_chat(chat_id: UUID, user: User = can_read):
     return chat_service.get_chat(chat_id, user)
 
 
+@router.delete("/{chat_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_chat(chat_id: UUID, user: User = can_read):
+    chat_service.delete_chat(chat_id, user)
+
+
 @router.post(
     "/{chat_id}/stream",
     response_class=StreamingResponse,
