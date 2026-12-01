@@ -6,14 +6,15 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.db import get_db
-from app.routers import auth, chat, documents, roles, users
+from app.routers import auth, chats, documents, roles, users
 from app.utils.rag import llm_configured
+
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     if not llm_configured():
         logging.getLogger("uvicorn.error").warning(
-            "OPENROUTER_API_KEY is not set: /v1/chat/stream will return 503. "
+            "OPENROUTER_API_KEY is not set: chat will return 503. "
             "Add it to .env and restart the backend."
         )
     yield
@@ -35,7 +36,7 @@ v1.include_router(auth.router)
 v1.include_router(users.router)
 v1.include_router(roles.router)
 v1.include_router(documents.router)
-v1.include_router(chat.router)
+v1.include_router(chats.router)
 app.include_router(v1)
 
 

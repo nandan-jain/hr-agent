@@ -1,19 +1,80 @@
 import logging
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime
+from uuid import UUID
 
-from app.schemas import ChatRequest
+from fastapi import HTTPException, status
+
+from app.models import Chat, ChatMessage, User
+from app.orm import session_scope
+from app.schemas import ChatDetail, ChatMessageRead, ChatRead, ChatRequest
 from app.utils import rag
 
 log = logging.getLogger(__name__)
 
+NEW_CHAT_TITLE = "New chat"
+HISTORY_LIMIT = 20  # earlier messages sent to the LLM so a resumed chat keeps its context
 
-async def stream_answer(body: ChatRequest) -> AsyncIterator[str]:
-    """Answer as Server-Sent Events: `token` events, or an `error` event on failure."""
+
+def _get_chat_or_404(chat_id: UUID, user: User) -> Chat:
+    chat = Chat.objects.filter(id=chat_id, user_id=user.id).first()
+    if chat is None:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "Chat not found")
+    return chat
+
+
+def list_chats(user: User) -> list[ChatRead]:
+    chats = Chat.objects.filter(user_id=user.id).order_by("-updated_at")
+    return [ChatRead.model_validate(c) for c in chats]
+
+
+def create_chat(user: User) -> ChatRead:
+    return ChatRead.model_validate(Chat.objects.create(user_id=user.id, title=NEW_CHAT_TITLE))
+
+
+def get_chat(chat_id: UUID, user: User) -> ChatDetail:
+    chat = _get_chat_or_404(chat_id, user)
+    messages = ChatMessage.objects.filter(chat_id=chat.id).order_by("created_at", "id")
+    return ChatDetail(
+        **ChatRead.model_validate(chat).model_dump(),
+        messages=[ChatMessageRead.model_validate(m) for m in messages],
+    )
+
+
+def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[str]:
+    """Save the user's message, then return the streamed answer (saved when it finishes).
+
+    The checks and the save happen here, before streaming starts, so a wrong chat id
+    returns a normal 404 instead of an error inside the stream.
+    """
+    chat = _get_chat_or_404(chat_id, user)
+    recent = ChatMessage.objects.filter(chat_id=chat.id).order_by("-created_at", "-id")
+    history = [(m.role, m.content) for m in reversed(recent[0:HISTORY_LIMIT].all())]
+
+    ChatMessage.objects.create(chat_id=chat.id, role="user", content=body.message)
+    if chat.title == NEW_CHAT_TITLE:
+        chat.title = body.message[:80]
+    chat.updated_at = datetime.now(UTC)
+    chat.save()
+    return _answer(chat.id, history, body.message)
+
+
+async def _answer(
+    chat_id: UUID, history: list[tuple[str, str]], question: str
+) -> AsyncIterator[str]:
+    """Server-Sent Events: `token` events, or an `error` event on failure."""
+    reply = ""
     try:
-        chunks = await rag.retrieve(body.message)
-        async for chunk in rag.chat_model().astream(rag.build_messages(body.message, chunks)):
+        chunks = await rag.retrieve(question)
+        messages = rag.build_messages(question, history, chunks)
+        async for chunk in rag.chat_model().astream(messages):
             if chunk.text:
+                reply += chunk.text
                 yield rag.sse("token", {"text": chunk.text})
     except Exception:
         log.exception("Chat stream failed")
         yield rag.sse("error", {"detail": "Something went wrong while answering"})
+    finally:
+        if reply:  # also keeps a partial answer if the client disconnects
+            with session_scope():  # the request's DB session is closed by now
+                ChatMessage.objects.create(chat_id=chat_id, role="assistant", content=reply)

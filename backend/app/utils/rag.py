@@ -9,7 +9,7 @@ from fastapi import HTTPException, status
 from fastembed import TextEmbedding
 from langchain_core.documents import Document as LCDocument
 from langchain_core.embeddings import Embeddings
-from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langchain_qdrant import QdrantVectorStore
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -124,11 +124,17 @@ def chat_model() -> ChatOpenAI:
     )
 
 
-def build_messages(question: str, chunks: list[LCDocument]) -> list[BaseMessage]:
+def build_messages(
+    question: str, history: list[tuple[str, str]], chunks: list[LCDocument]
+) -> list[BaseMessage]:
     context = "\n\n---\n\n".join(
         f"[{c.metadata.get('title')}]\n{c.page_content}" for c in chunks
     )
-    return [SystemMessage(SYSTEM_PROMPT.format(context=context)), HumanMessage(question)]
+    messages: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT.format(context=context))]
+    for role, content in history:
+        messages.append(HumanMessage(content) if role == "user" else AIMessage(content))
+    messages.append(HumanMessage(question))
+    return messages
 
 
 def sse(event: str, data: object) -> str:

@@ -40,6 +40,10 @@ export type Doc = {
 
 export type SyncResult = { documents: number; chunks: number };
 
+export type Chat = { id: string; title: string; created_at: string; updated_at: string };
+export type ChatMessage = { id: string; role: "user" | "assistant"; content: string; created_at: string };
+export type ChatDetail = Chat & { messages: ChatMessage[] };
+
 export type ChatEvent =
   | { event: "token"; data: { text: string } }
   | { event: "error"; data: { detail: string } };
@@ -138,6 +142,10 @@ export const api = {
     return json<Doc>(`/documents/${id}`, { method: "PUT", body: form });
   },
   syncDocs: () => json<SyncResult>("/documents/sync", { method: "POST" }),
+
+  listChats: () => json<Chat[]>("/chats"),
+  createChat: () => json<Chat>("/chats", { method: "POST" }),
+  getChat: (id: string) => json<ChatDetail>(`/chats/${id}`),
   deleteDoc: (id: string) => json<void>(`/documents/${id}`, { method: "DELETE" }),
   downloadDoc: async (doc: Doc) => {
     const res = await request(`/documents/${doc.id}/download`);
@@ -151,8 +159,8 @@ export const api = {
 };
 
 /** Streams a chat answer, yielding Server-Sent Events as they arrive. */
-export async function* chatStream(message: string): AsyncGenerator<ChatEvent> {
-  const res = await request("/chat/stream", {
+export async function* chatStream(chatId: string, message: string): AsyncGenerator<ChatEvent> {
+  const res = await request(`/chats/${chatId}/stream`, {
     method: "POST",
     body: JSON.stringify({ message }),
   });

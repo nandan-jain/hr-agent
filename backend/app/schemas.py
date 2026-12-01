@@ -191,3 +191,21 @@ class ChatRequest(BaseModel):
     message: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)
     ]
+
+
+class ChatRead(ORMModel):
+    id: UUID
+    title: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class ChatMessageRead(ORMModel):
+    id: UUID
+    role: str
+    content: str
+    created_at: datetime
+
+
+class ChatDetail(ChatRead):
+    messages: list[ChatMessageRead]

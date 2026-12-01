@@ -8,6 +8,7 @@ from sqlalchemy import (
     ForeignKey,
     String,
     Table,
+    Text,
     Uuid,
     false,
     func,
@@ -100,3 +101,27 @@ class Document(UUIDModel):
     uploader = relationship("User", lazy="joined")
     # Roles allowed to see this document
     roles = relationship("Role", secondary=document_roles, lazy="selectin")
+
+
+class Chat(UUIDModel):
+    __tablename__ = "chats"
+
+    user_id = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    title = mapped_column(String(255), nullable=False)
+    created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+
+class ChatMessage(UUIDModel):
+    __tablename__ = "chat_messages"
+
+    chat_id = mapped_column(
+        Uuid, ForeignKey("chats.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    role = mapped_column(String(16), nullable=False)  # "user" or "assistant"
+    content = mapped_column(Text, nullable=False)
+    created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
