@@ -9,6 +9,7 @@ from app.orm import Q, QuerySet
 from app.schemas import (
     DocumentListParams,
     DocumentRead,
+    DocumentText,
     DocumentUpdate,
     DocumentUploadForm,
     DownloadFile,
@@ -16,7 +17,13 @@ from app.schemas import (
     SyncResult,
 )
 from app.utils import rag
-from app.utils.files import delete_file, file_exists, save_upload, upload_filename
+from app.utils.files import (
+    delete_file,
+    file_exists,
+    read_text,
+    save_upload,
+    upload_filename,
+)
 
 
 def _visible(user: User) -> QuerySet[Document]:
@@ -70,6 +77,13 @@ def get_download(doc_id: UUID, user: User) -> DownloadFile:
     return DownloadFile(path=doc.file_path, filename=doc.filename, media_type=doc.mime_type)
 
 
+def get_document_text(doc_id: UUID, user: User) -> DocumentText:
+    doc = _get_doc_or_404(doc_id, user)
+    if not file_exists(doc.file_path):
+        raise HTTPException(status.HTTP_410_GONE, "File is missing from storage")
+    return DocumentText(id=doc.id, title=doc.title, text=read_text(doc.file_path))
+
+
 def create_document(user: User, file: UploadFile, form: DocumentUploadForm) -> DocumentRead:
     roles = _resolve_roles(form.roles)  # validate before writing the file
     path, mime, size = save_upload(file)
@@ -116,6 +130,6 @@ def sync_documents() -> SyncResult:
     """Rebuild the vector store from all active documents."""
     docs = Document.objects.filter(deleted_at__isnull=True).all()
     chunks = rag.rebuild_index(
-        [(d.title, [r.name for r in d.roles], rag.load_text(d.file_path)) for d in docs]
+        [(d.id, d.title, [r.name for r in d.roles], read_text(d.file_path)) for d in docs]
     )
     return SyncResult(documents=len(docs), chunks=chunks)

@@ -1,11 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { DocumentViewer } from "@/components/DocumentViewer";
 import { Badge, Button, ErrorText, Field, inputClass, Modal, Pager } from "@/components/ui";
 import { api, formatBytes, formatDate, type Doc, type Page } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 
-const ACCEPT = ".md,.txt,.pdf,.docx";
+const ACCEPT = ".md,.txt";
 
 export default function DocumentsPage() {
   const { can } = useAuth();
@@ -16,6 +17,7 @@ export default function DocumentsPage() {
   const [error, setError] = useState<string | null>(null);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [editing, setEditing] = useState<Doc | null>(null);
+  const [viewing, setViewing] = useState<Doc | null>(null);
   const [roles, setRoles] = useState<string[]>([]);
 
   useEffect(() => {
@@ -123,6 +125,9 @@ export default function DocumentsPage() {
                 </td>
                 <td className="px-4 py-2.5">
                   <div className="flex justify-end gap-1">
+                    <Button variant="ghost" onClick={() => setViewing(d)}>
+                      View
+                    </Button>
                     <Button variant="ghost" onClick={() => run(() => api.downloadDoc(d))}>
                       Download
                     </Button>
@@ -158,6 +163,10 @@ export default function DocumentsPage() {
       </div>
 
       {data && <Pager page={page} size={data.size} total={data.total} onPage={setPage} />}
+
+      {viewing && (
+        <DocumentViewer docId={viewing.id} title={viewing.title} onClose={() => setViewing(null)} />
+      )}
 
       <Modal open={uploadOpen} title="Upload document" onClose={() => setUploadOpen(false)}>
         <UploadForm

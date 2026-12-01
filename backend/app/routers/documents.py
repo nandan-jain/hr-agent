@@ -8,6 +8,7 @@ from app.models import User
 from app.schemas import (
     DocumentListParams,
     DocumentRead,
+    DocumentText,
     DocumentUpdate,
     DocumentUploadForm,
     Page,
@@ -44,6 +45,11 @@ def sync_documents(_: User = can_write_documents):
 @router.get("/{doc_id}", response_model=DocumentRead)
 def get_document(doc_id: UUID, user: User = can_read_documents):
     return document_service.get_document(doc_id, user)
+
+
+@router.get("/{doc_id}/text", response_model=DocumentText)
+def get_document_text(doc_id: UUID, user: User = can_read_documents):
+    return document_service.get_document_text(doc_id, user)
 
 
 @router.get("/{doc_id}/download")

@@ -1,6 +1,7 @@
 import uuid
 
 from sqlalchemy import (
+    JSON,
     BigInteger,
     Boolean,
     Column,
@@ -124,4 +125,6 @@ class ChatMessage(UUIDModel):
     )
     role = mapped_column(String(16), nullable=False)  # "user" or "assistant"
     content = mapped_column(Text, nullable=False)
+    # Assistant answers: [{document_id, title, passages: [{start, text}]}]
+    sources = mapped_column(JSON, nullable=True)
     created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

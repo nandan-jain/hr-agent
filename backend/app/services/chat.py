@@ -66,19 +66,34 @@ def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[
 async def _answer(
     chat_id: UUID, role: str, history: list[tuple[str, str]], question: str
 ) -> AsyncIterator[str]:
-    """Server-Sent Events: `token` events, or an `error` event on failure."""
-    reply = ""
+    """Server-Sent Events: `token` events, then one `sources` event; or an `error` event.
+
+    The model cites excerpt lines with [c0.s1] tags; they are stripped from the streamed
+    text and turned into the `sources` (the cited passages) once the answer is complete.
+    """
+    reply, raw, sources = "", "", None
     try:
         chunks = await rag.retrieve(question, role)
-        messages = rag.build_messages(question, history, chunks)
+        context, id_map = rag.build_context_for(chunks)
+        messages = rag.build_messages(question, history, context)
+        stripper = rag.CitationStripper()
         async for chunk in rag.chat_model().astream(messages):
             if chunk.text:
-                reply += chunk.text
-                yield rag.sse("token", {"text": chunk.text})
+                raw += chunk.text
+                if text := stripper.feed(chunk.text):
+                    reply += text
+                    yield rag.sse("token", {"text": text})
+        if text := stripper.flush():
+            reply += text
+            yield rag.sse("token", {"text": text})
+        sources = rag.sources(raw, id_map, chunks)
+        yield rag.sse("sources", sources)
     except Exception:
         log.exception("Chat stream failed")
         yield rag.sse("error", {"detail": "Something went wrong while answering"})
     finally:
         if reply:  # also keeps a partial answer if the client disconnects
             with session_scope():  # the request's DB session is closed by now
-                ChatMessage.objects.create(chat_id=chat_id, role="assistant", content=reply)
+                ChatMessage.objects.create(
+                    chat_id=chat_id, role="assistant", content=reply, sources=sources
+                )

@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     # Document uploads
     upload_dir: str = "uploads"
     max_upload_mb: int = 20
-    allowed_extensions: list[str] = [".md", ".txt", ".pdf", ".docx"]
+    allowed_extensions: list[str] = [".md", ".txt"]
 
     # RAG - chat LLM via OpenRouter
     openrouter_api_key: str = ""
@@ -31,8 +31,8 @@ class Settings(BaseSettings):
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_cache_dir: str | None = None
     qdrant_collection: str = "hr_docs"
-    chunk_size: int = 1000
-    chunk_overlap: int = 150
+    chunk_max_tokens: int = 500
+    chunk_min_tokens: int = 100
     retrieval_k: int = 5
 
 

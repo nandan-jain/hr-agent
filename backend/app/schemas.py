@@ -174,6 +174,12 @@ class DocumentRead(ORMModel):
         return sorted(r if isinstance(r, str) else r.name for r in v)
 
 
+class DocumentText(BaseModel):
+    id: UUID
+    title: str
+    text: str
+
+
 class DownloadFile(BaseModel):
     path: str
     filename: str
@@ -200,10 +206,22 @@ class ChatRead(ORMModel):
     updated_at: datetime
 
 
+class SourcePassage(BaseModel):
+    start: int = Field(description="Character offset of the passage in the document text")
+    text: str
+
+
+class ChatSource(BaseModel):
+    document_id: UUID
+    title: str
+    passages: list[SourcePassage]
+
+
 class ChatMessageRead(ORMModel):
     id: UUID
     role: str
     content: str
+    sources: list[ChatSource] | None
     created_at: datetime
 
 

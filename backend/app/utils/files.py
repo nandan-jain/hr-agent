@@ -51,3 +51,8 @@ def file_exists(path: str) -> bool:
 
 def upload_filename(file: UploadFile, fallback: str = "file") -> str:
     return Path(file.filename or fallback).name
+
+
+def read_text(path: str) -> str:
+    """Contents of a stored text document (.md, .txt)."""
+    return Path(path).read_text(encoding="utf-8", errors="replace")

@@ -41,11 +41,21 @@ export type Doc = {
 export type SyncResult = { documents: number; chunks: number };
 
 export type Chat = { id: string; title: string; created_at: string; updated_at: string };
-export type ChatMessage = { id: string; role: "user" | "assistant"; content: string; created_at: string };
+export type SourcePassage = { start: number; text: string };
+export type ChatSource = { document_id: string; title: string; passages: SourcePassage[] };
+export type ChatMessage = {
+  id: string;
+  role: "user" | "assistant";
+  content: string;
+  sources: ChatSource[] | null;
+  created_at: string;
+};
+export type DocumentText = { id: string; title: string; text: string };
 export type ChatDetail = Chat & { messages: ChatMessage[] };
 
 export type ChatEvent =
   | { event: "token"; data: { text: string } }
+  | { event: "sources"; data: ChatSource[] }
   | { event: "error"; data: { detail: string } };
 
 export type Page<T> = { items: T[]; total: number; page: number; size: number };
@@ -148,6 +158,7 @@ export const api = {
   getChat: (id: string) => json<ChatDetail>(`/chats/${id}`),
   deleteChat: (id: string) => json<void>(`/chats/${id}`, { method: "DELETE" }),
   deleteDoc: (id: string) => json<void>(`/documents/${id}`, { method: "DELETE" }),
+  getDocText: (id: string) => json<DocumentText>(`/documents/${id}/text`),
   downloadDoc: async (doc: Doc) => {
     const res = await request(`/documents/${doc.id}/download`);
     const url = URL.createObjectURL(await res.blob());

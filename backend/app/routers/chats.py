@@ -38,7 +38,7 @@ def delete_chat(chat_id: UUID, user: User = can_read_documents):
     dependencies=[Depends(require_llm)],
 )
 def stream_reply(chat_id: UUID, body: ChatRequest, user: User = can_read_documents):
-    """Send a message; the answer streams back as Server-Sent Events (`token`, `error`)."""
+    """Send a message; the answer streams back as SSE (`token`, `sources`, `error`)."""
     return StreamingResponse(
         chat_service.stream_reply(chat_id, user, body), media_type="text/event-stream"
     )

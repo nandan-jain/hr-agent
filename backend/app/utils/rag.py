@@ -1,10 +1,10 @@
-"""LangChain + Qdrant helpers: loading files, chunking, embeddings, vector store and LLM."""
+"""LangChain + Qdrant helpers: chunking, embeddings, vector store and LLM."""
 
 import json
+import re
 from functools import lru_cache
-from pathlib import Path
+from uuid import UUID
 
-import docx2txt
 from fastapi import HTTPException, status
 from fastembed import TextEmbedding
 from langchain_core.documents import Document as LCDocument
@@ -12,19 +12,22 @@ from langchain_core.embeddings import Embeddings
 from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 from langchain_openai import ChatOpenAI
 from langchain_qdrant import QdrantVectorStore
-from langchain_text_splitters import RecursiveCharacterTextSplitter
-from pypdf import PdfReader
 from qdrant_client import QdrantClient, models
 
 from app.config import settings
+from app.utils.chunker import build_context, chunk_parsed, get_highlights, parse_document
 
 ROLES_KEY = "metadata.roles"
 
 SYSTEM_PROMPT = """You are a friendly HR person replying to an employee's message in a chat.
 Write like you're texting a colleague: warm, natural, short (usually 2-4 sentences), in plain text.
-No markdown at all: no headings, bold, bullet lists, tables or file/policy names in brackets.
+No markdown at all: no headings, bold, bullet lists or tables.
 Answer only from the policy excerpts below. If they don't contain the answer, say so casually and \
 suggest they reach out to HR directly.
+
+Every excerpt line starts with a tag like [c0.s1]. Right after each fact you use, add the tag of \
+the line it comes from, e.g. "You get 18 days of earned leave a year [c1.s0]." Cite only lines \
+that support what you say. The tags are removed before the employee sees your message.
 
 Policy excerpts:
 {context}"""
@@ -49,18 +52,6 @@ def embeddings() -> FastEmbedEmbeddings:
     return FastEmbedEmbeddings(settings.embedding_model, settings.embedding_cache_dir)
 
 
-# --- Loading ---
-def load_text(path: str) -> str:
-    """Plain text of a stored document (.md, .txt, .pdf, .docx)."""
-    p = Path(path)
-    ext = p.suffix.lower()
-    if ext == ".pdf":
-        return "\n\n".join(page.extract_text() or "" for page in PdfReader(p).pages)
-    if ext == ".docx":
-        return docx2txt.process(str(p))
-    return p.read_text(encoding="utf-8", errors="replace")
-
-
 # --- Vector store ---
 @lru_cache
 def _client() -> QdrantClient:
@@ -73,10 +64,12 @@ def _vector_store() -> QdrantVectorStore:
     )
 
 
-def rebuild_index(docs: list[tuple[str, list[str], str]]) -> int:
-    """Replace the collection with chunks of the given (title, roles, text) docs.
+def rebuild_index(docs: list[tuple[UUID, str, list[str], str]]) -> int:
+    """Replace the collection with chunks of the given (id, title, roles, text) docs.
 
-    Each chunk stores the document's role names in `metadata.roles`. Returns chunk count.
+    Chunks come from the structure-aware chunker; the embedded text starts with the section
+    breadcrumb, and the metadata keeps the citation units with their offsets in the document
+    text, plus the document id, title and role names. Returns the chunk count.
     """
     client, name = _client(), settings.qdrant_collection
     if client.collection_exists(name):
@@ -86,14 +79,25 @@ def rebuild_index(docs: list[tuple[str, list[str], str]]) -> int:
         name, vectors_config=models.VectorParams(size=size, distance=models.Distance.COSINE)
     )
     client.create_payload_index(name, ROLES_KEY, models.PayloadSchemaType.KEYWORD)
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=settings.chunk_size, chunk_overlap=settings.chunk_overlap
-    )
-    chunks = [
-        LCDocument(page_content=c, metadata={"title": title, "roles": roles})
-        for title, roles, text in docs
-        for c in splitter.split_text(text)
-    ]
+    chunks = []
+    for doc_id, title, roles, text in docs:
+        parsed = parse_document(text)
+        for c in chunk_parsed(
+            parsed,
+            str(doc_id),
+            title=parsed.title or title,
+            max_tokens=settings.chunk_max_tokens,
+            min_tokens=settings.chunk_min_tokens,
+        ):
+            meta = {
+                "doc_id": c["doc_id"],
+                "chunk_id": c["chunk_id"],
+                "title": title,
+                "roles": roles,
+                "breadcrumb": c["breadcrumb"],
+                "units": c["units"],
+            }
+            chunks.append(LCDocument(page_content=c["embed_text"], metadata=meta))
     if chunks:
         _vector_store().add_documents(chunks)
     return len(chunks)
@@ -136,17 +140,53 @@ def chat_model() -> ChatOpenAI:
     )
 
 
+def build_context_for(chunks: list[LCDocument]) -> tuple[str, dict[str, dict]]:
+    """Excerpts for the prompt, every line tagged [c{chunk}.s{unit}], and the tag map."""
+    return build_context([c.metadata for c in chunks])
+
+
 def build_messages(
-    question: str, history: list[tuple[str, str]], chunks: list[LCDocument]
+    question: str, history: list[tuple[str, str]], context: str
 ) -> list[BaseMessage]:
-    context = "\n\n---\n\n".join(
-        f"[{c.metadata.get('title')}]\n{c.page_content}" for c in chunks
-    )
     messages: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT.format(context=context))]
     for role, content in history:
         messages.append(HumanMessage(content) if role == "user" else AIMessage(content))
     messages.append(HumanMessage(question))
     return messages
+
+
+def sources(answer: str, id_map: dict[str, dict], chunks: list[LCDocument]) -> list[dict]:
+    """Documents cited in the answer, each with the cited passages, in citation order."""
+    titles = {c.metadata["doc_id"]: c.metadata["title"] for c in chunks}
+    by_doc: dict[str, dict] = {}
+    for h in get_highlights(answer, id_map):
+        doc = by_doc.setdefault(
+            h["doc_id"], {"document_id": h["doc_id"], "title": titles[h["doc_id"]], "passages": []}
+        )
+        doc["passages"].append({"start": h["char_start"], "text": h["text"]})
+    return list(by_doc.values())
+
+
+_TAG = re.compile(r"[ \t]*\[c\d+\.s\d+(?:\s*[,;]\s*c\d+\.s\d+)*\]")
+_PARTIAL_TAG = re.compile(r"\[[cs\d.,; ]{0,40}$")
+
+
+class CitationStripper:
+    """Removes [c0.s1] tags from streamed text, holding back a tag that may still be arriving."""
+
+    def __init__(self) -> None:
+        self.buffer = ""
+
+    def feed(self, text: str) -> str:
+        self.buffer = _TAG.sub("", self.buffer + text)
+        m = _PARTIAL_TAG.search(self.buffer)
+        cut = len(self.buffer) if m is None else len(self.buffer[: m.start()].rstrip(" \t"))
+        out, self.buffer = self.buffer[:cut], self.buffer[cut:]
+        return out
+
+    def flush(self) -> str:
+        out, self.buffer = _TAG.sub("", self.buffer), ""
+        return out
 
 
 def sse(event: str, data: object) -> str:
