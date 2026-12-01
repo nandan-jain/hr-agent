@@ -25,9 +25,13 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
       UPLOAD_DIR: /app/uploads
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openrouter/free}
+      EMBEDDING_CACHE_DIR: /app/models
     volumes:
       - ./hr_docs:/app/hr_docs:ro
       - uploads:/app/uploads
+      - models:/app/models
     depends_on:
       postgres:
         condition: service_healthy
@@ -69,7 +73,6 @@ services:
     restart: unless-stopped
 
   qdrant:
-    # Qdrant publishes no Alpine build; the unprivileged image is the slim, non-root variant
     image: qdrant/qdrant:v1.20.2-unprivileged
     ports:
       - "6333:6333" # REST + dashboard at /dashboard
@@ -80,6 +83,7 @@ services:
 
 volumes:
   uploads:
+  models:
   postgres_data:
   redis_data:
   qdrant_data:

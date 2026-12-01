@@ -31,6 +31,23 @@ export default function DocumentsPage() {
     return () => clearTimeout(t);
   }, [load]);
 
+  const [syncing, setSyncing] = useState(false);
+  const [syncMsg, setSyncMsg] = useState<string | null>(null);
+
+  async function sync() {
+    setSyncing(true);
+    setError(null);
+    setSyncMsg(null);
+    try {
+      const r = await api.syncDocs();
+      setSyncMsg(`Synced ${r.documents} document(s) into ${r.chunks} chunks.`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Sync failed");
+    } finally {
+      setSyncing(false);
+    }
+  }
+
   async function run(action: () => Promise<unknown>) {
     setError(null);
     try {
@@ -54,10 +71,20 @@ export default function DocumentsPage() {
             setPage(1);
           }}
         />
+        {canWrite && (
+          <Button variant="secondary" disabled={syncing} onClick={sync}>
+            {syncing ? "Syncing…" : "Sync to vector DB"}
+          </Button>
+        )}
         {canWrite && <Button onClick={() => setUploadOpen(true)}>Upload</Button>}
       </div>
 
       <ErrorText error={error} />
+      {syncMsg && (
+        <p className="rounded-md bg-green-50 px-3 py-2 text-sm text-green-700 dark:bg-green-950/50 dark:text-green-300">
+          {syncMsg}
+        </p>
+      )}
 
       <div className="overflow-x-auto rounded-lg border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-900">
         <table className="w-full text-sm">

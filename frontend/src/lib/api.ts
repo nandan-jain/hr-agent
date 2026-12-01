@@ -38,6 +38,12 @@ export type Doc = {
   updated_at: string;
 };
 
+export type SyncResult = { documents: number; chunks: number };
+
+export type ChatEvent =
+  | { event: "token"; data: { text: string } }
+  | { event: "error"; data: { detail: string } };
+
 export type Page<T> = { items: T[]; total: number; page: number; size: number };
 
 export class ApiError extends Error {
@@ -131,6 +137,7 @@ export const api = {
     form.append("file", file);
     return json<Doc>(`/documents/${id}`, { method: "PUT", body: form });
   },
+  syncDocs: () => json<SyncResult>("/documents/sync", { method: "POST" }),
   deleteDoc: (id: string) => json<void>(`/documents/${id}`, { method: "DELETE" }),
   downloadDoc: async (doc: Doc) => {
     const res = await request(`/documents/${doc.id}/download`);
@@ -142,6 +149,33 @@ export const api = {
     URL.revokeObjectURL(url);
   },
 };
+
+/** Streams a chat answer, yielding Server-Sent Events as they arrive. */
+export async function* chatStream(message: string): AsyncGenerator<ChatEvent> {
+  const res = await request("/chat/stream", {
+    method: "POST",
+    body: JSON.stringify({ message }),
+  });
+  const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
+  let buffer = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buffer += value.replace(/\r\n/g, "\n");
+    let end;
+    while ((end = buffer.indexOf("\n\n")) !== -1) {
+      const frame = buffer.slice(0, end);
+      buffer = buffer.slice(end + 2);
+      let event = "message";
+      const data: string[] = [];
+      for (const line of frame.split("\n")) {
+        if (line.startsWith("event:")) event = line.slice(6).trim();
+        else if (line.startsWith("data:")) data.push(line.slice(5).trimStart());
+      }
+      if (data.length) yield { event, data: JSON.parse(data.join("\n")) } as ChatEvent;
+    }
+  }
+}
 
 export function formatBytes(n: number) {
   if (n < 1024) return `${n} B`;

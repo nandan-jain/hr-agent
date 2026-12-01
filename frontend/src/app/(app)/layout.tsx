@@ -20,6 +20,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   const links = [
+    { href: "/chat", label: "Chat" },
     { href: "/documents", label: "Documents" },
     ...(can("users:manage") ? [{ href: "/users", label: "Users" }] : []),
     ...(can("roles:manage") ? [{ href: "/roles", label: "Roles" }] : []),

@@ -11,6 +11,7 @@ from app.schemas import (
     DocumentUpdate,
     DocumentUploadForm,
     Page,
+    SyncResult,
 )
 from app.security import require
 from app.services import documents as document_service
@@ -34,6 +35,12 @@ def upload_document(
     user: User = can_write,
 ):
     return document_service.create_document(user, file, form)
+
+
+@router.post("/sync", response_model=SyncResult)
+def sync_documents(_=can_write):
+    """Index all active documents into the vector store used by chat."""
+    return document_service.sync_documents()
 
 
 @router.get("/{doc_id}", response_model=DocumentRead)

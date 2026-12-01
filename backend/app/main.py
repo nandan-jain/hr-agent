@@ -1,11 +1,25 @@
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import APIRouter, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.db import get_db
-from app.routers import auth, documents, roles, users
+from app.routers import auth, chat, documents, roles, users
+from app.utils.rag import llm_configured
 
-app = FastAPI(title="RAG API")
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    if not llm_configured():
+        logging.getLogger("uvicorn.error").warning(
+            "OPENROUTER_API_KEY is not set: /v1/chat/stream will return 503. "
+            "Add it to .env and restart the backend."
+        )
+    yield
+
+
+app = FastAPI(title="RAG API", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -21,6 +35,7 @@ v1.include_router(auth.router)
 v1.include_router(users.router)
 v1.include_router(roles.router)
 v1.include_router(documents.router)
+v1.include_router(chat.router)
 app.include_router(v1)
 
 

@@ -19,8 +19,8 @@ COPY alembic ./alembic
 COPY app ./app
 
 RUN useradd --create-home appuser \
-    && mkdir -p /app/uploads \
-    && chown appuser:appuser /app/uploads
+    && mkdir -p /app/uploads /app/models \
+    && chown appuser:appuser /app/uploads /app/models
 USER appuser
 
 EXPOSE 8000

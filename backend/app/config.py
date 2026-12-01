@@ -23,5 +23,17 @@ class Settings(BaseSettings):
     max_upload_mb: int = 20
     allowed_extensions: list[str] = [".md", ".txt", ".pdf", ".docx"]
 
+    # RAG - chat LLM via OpenRouter
+    openrouter_api_key: str = ""
+    openrouter_model: str = "openrouter/free"
+    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    chat_max_tokens: int = 4096
+    embedding_model: str = "BAAI/bge-small-en-v1.5"
+    embedding_cache_dir: str | None = None
+    qdrant_collection: str = "hr_docs"
+    chunk_size: int = 1000
+    chunk_overlap: int = 150
+    retrieval_k: int = 5
+
 
 settings = Settings()

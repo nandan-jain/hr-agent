@@ -13,7 +13,9 @@ from app.schemas import (
     DocumentUploadForm,
     DownloadFile,
     Page,
+    SyncResult,
 )
+from app.utils import rag
 from app.utils.files import delete_file, file_exists, save_upload, upload_filename
 
 
@@ -108,3 +110,10 @@ def delete_document(doc_id: UUID, user: User) -> None:
     doc = _get_doc_or_404(doc_id, user)
     doc.deleted_at = datetime.now(UTC)
     doc.save()
+
+
+def sync_documents() -> SyncResult:
+    """Rebuild the vector store from all active documents."""
+    docs = Document.objects.filter(deleted_at__isnull=True).all()
+    chunks = rag.rebuild_index([(d.title, rag.load_text(d.file_path)) for d in docs])
+    return SyncResult(documents=len(docs), chunks=chunks)

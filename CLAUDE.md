@@ -3,6 +3,7 @@
 ## Response style
 - Keep responses short and simple. No long explanations or big tables unless asked.
 - Plan before implementing when asked; don't write code during planning.
+- Implement only what was asked. No extra features (access filters, history, sources, cancel buttons, extra events, etc.) unless requested; suggest them instead.
 
 ## Code structure (whole project)
 - Router files contain only route handlers. No DB calls or business logic in routers.
