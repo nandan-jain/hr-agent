@@ -60,16 +60,16 @@ def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[
         chat.title = body.message[:80]
     chat.updated_at = datetime.now(UTC)
     chat.save()
-    return _answer(chat.id, history, body.message)
+    return _answer(chat.id, user.role.name, history, body.message)
 
 
 async def _answer(
-    chat_id: UUID, history: list[tuple[str, str]], question: str
+    chat_id: UUID, role: str, history: list[tuple[str, str]], question: str
 ) -> AsyncIterator[str]:
     """Server-Sent Events: `token` events, or an `error` event on failure."""
     reply = ""
     try:
-        chunks = await rag.retrieve(question)
+        chunks = await rag.retrieve(question, role)
         messages = rag.build_messages(question, history, chunks)
         async for chunk in rag.chat_model().astream(messages):
             if chunk.text:

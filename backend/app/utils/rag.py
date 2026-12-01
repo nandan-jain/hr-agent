@@ -18,6 +18,8 @@ from qdrant_client import QdrantClient, models
 
 from app.config import settings
 
+ROLES_KEY = "metadata.roles"
+
 SYSTEM_PROMPT = """You are a friendly HR person replying to an employee's message in a chat.
 Write like you're texting a colleague: warm, natural, short (usually 2-4 sentences), in plain text.
 No markdown at all: no headings, bold, bullet lists, tables or file/policy names in brackets.
@@ -71,8 +73,11 @@ def _vector_store() -> QdrantVectorStore:
     )
 
 
-def rebuild_index(docs: list[tuple[str, str]]) -> int:
-    """Replace the collection with chunks of the given (title, text) docs. Returns chunk count."""
+def rebuild_index(docs: list[tuple[str, list[str], str]]) -> int:
+    """Replace the collection with chunks of the given (title, roles, text) docs.
+
+    Each chunk stores the document's role names in `metadata.roles`. Returns chunk count.
+    """
     client, name = _client(), settings.qdrant_collection
     if client.collection_exists(name):
         client.delete_collection(name)
@@ -80,12 +85,13 @@ def rebuild_index(docs: list[tuple[str, str]]) -> int:
     client.create_collection(
         name, vectors_config=models.VectorParams(size=size, distance=models.Distance.COSINE)
     )
+    client.create_payload_index(name, ROLES_KEY, models.PayloadSchemaType.KEYWORD)
     splitter = RecursiveCharacterTextSplitter(
         chunk_size=settings.chunk_size, chunk_overlap=settings.chunk_overlap
     )
     chunks = [
-        LCDocument(page_content=c, metadata={"title": title})
-        for title, text in docs
+        LCDocument(page_content=c, metadata={"title": title, "roles": roles})
+        for title, roles, text in docs
         for c in splitter.split_text(text)
     ]
     if chunks:
@@ -93,10 +99,16 @@ def rebuild_index(docs: list[tuple[str, str]]) -> int:
     return len(chunks)
 
 
-async def retrieve(question: str) -> list[LCDocument]:
+async def retrieve(question: str, role: str) -> list[LCDocument]:
+    """Top chunks for a question, only from documents shared with `role`."""
     if not _client().collection_exists(settings.qdrant_collection):
         return []
-    return await _vector_store().asimilarity_search(question, k=settings.retrieval_k)
+    role_filter = models.Filter(
+        must=[models.FieldCondition(key=ROLES_KEY, match=models.MatchValue(value=role))]
+    )
+    return await _vector_store().asimilarity_search(
+        question, k=settings.retrieval_k, filter=role_filter
+    )
 
 
 # --- LLM ---

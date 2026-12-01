@@ -115,5 +115,7 @@ def delete_document(doc_id: UUID, user: User) -> None:
 def sync_documents() -> SyncResult:
     """Rebuild the vector store from all active documents."""
     docs = Document.objects.filter(deleted_at__isnull=True).all()
-    chunks = rag.rebuild_index([(d.title, rag.load_text(d.file_path)) for d in docs])
+    chunks = rag.rebuild_index(
+        [(d.title, [r.name for r in d.roles], rag.load_text(d.file_path)) for d in docs]
+    )
     return SyncResult(documents=len(docs), chunks=chunks)
