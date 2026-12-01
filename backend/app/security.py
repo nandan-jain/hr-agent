@@ -1,11 +1,11 @@
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
+from uuid import UUID
 
 import jwt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer
 from pwdlib import PasswordHash
-from sqlalchemy.orm import Session
 
 from app.config import settings
 from app.db import get_db
@@ -23,16 +23,15 @@ def verify_password(password: str, hashed: str) -> bool:
     return password_hash.verify(password, hashed)
 
 
-def create_access_token(user_id: int) -> str:
+def create_access_token(user_id: UUID) -> str:
     expires = datetime.now(UTC) + timedelta(minutes=settings.access_token_minutes)
     payload = {"sub": str(user_id), "exp": expires}
     return jwt.encode(payload, settings.jwt_secret, algorithm=settings.jwt_algorithm)
 
 
-DbSession = Annotated[Session, Depends(get_db)]
-
-
-def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: DbSession) -> User:
+def get_current_user(
+    token: Annotated[str, Depends(oauth2_scheme)], _db=Depends(get_db)
+) -> User:
     unauthorized = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
         detail="Invalid or expired token",
@@ -40,11 +39,11 @@ def get_current_user(token: Annotated[str, Depends(oauth2_scheme)], db: DbSessio
     )
     try:
         payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
-        user_id = int(payload["sub"])
+        user_id = UUID(payload["sub"])
     except (jwt.InvalidTokenError, KeyError, ValueError):
         raise unauthorized
-    user = db.get(User, user_id)
-    if user is None or not user.is_active:
+    user = User.objects.filter(id=user_id, is_active=True).first()
+    if user is None:
         raise unauthorized
     return user
 

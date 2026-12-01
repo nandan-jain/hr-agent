@@ -1,7 +1,8 @@
-from fastapi import APIRouter, FastAPI
+from fastapi import APIRouter, Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.db import get_db
 from app.routers import auth, documents, roles, users
 
 app = FastAPI(title="RAG API")
@@ -14,7 +15,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-v1 = APIRouter(prefix="/v1")
+# get_db opens the request's DB session used by `Model.objects`
+v1 = APIRouter(prefix="/v1", dependencies=[Depends(get_db)])
 v1.include_router(auth.router)
 v1.include_router(users.router)
 v1.include_router(roles.router)

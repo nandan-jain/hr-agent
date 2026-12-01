@@ -1,19 +1,71 @@
 from datetime import datetime
 from typing import Annotated
+from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    EmailStr,
+    Field,
+    StringConstraints,
+    field_validator,
+)
 
-RoleName = Annotated[str, Field(min_length=1, max_length=32)]
+
+# --- Reusable field types ---
+def _unique_sorted(values: list[str]) -> list[str]:
+    return sorted(set(values))
+
+
+def _blank_to_none(v):
+    return None if isinstance(v, str) and not v.strip() else v
+
+
+Email = Annotated[EmailStr, AfterValidator(str.lower)]
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)]
+Password = Annotated[str, StringConstraints(min_length=8, max_length=128)]
+Description = Annotated[str, StringConstraints(strip_whitespace=True, max_length=255)]
+RoleName = Annotated[
+    str,
+    StringConstraints(strip_whitespace=True, min_length=1, max_length=32, pattern=r"^[a-z0-9_-]+$"),
+]
+PermissionCode = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=64)]
+RoleNames = Annotated[list[RoleName], Field(min_length=1), AfterValidator(_unique_sorted)]
+PermissionCodes = Annotated[list[PermissionCode], AfterValidator(_unique_sorted)]
+# Optional search text: blank becomes None, length rule applies only to real text
+SearchText = Annotated[
+    Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)] | None,
+    BeforeValidator(_blank_to_none),
+]
 
 
 class ORMModel(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class QueryModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+# --- Pagination ---
+class PageParams(QueryModel):
+    page: int = Field(1, ge=1)
+    size: int = Field(20, ge=1, le=100)
+
+
+class Page[T](BaseModel):
+    items: list[T]
+    total: int
+    page: int
+    size: int
+
+
 # --- Auth ---
 class LoginRequest(BaseModel):
-    email: EmailStr
-    password: str
+    email: Email
+    password: str = Field(min_length=1, max_length=128)
 
 
 class Token(BaseModel):
@@ -22,22 +74,26 @@ class Token(BaseModel):
 
 
 # --- Users ---
+class UserListParams(PageParams):
+    q: SearchText = None
+
+
 class UserCreate(BaseModel):
-    email: EmailStr
-    full_name: str = Field(min_length=1, max_length=255)
-    password: str = Field(min_length=8, max_length=128)
+    email: Email
+    full_name: Name
+    password: Password
     role: RoleName = "viewer"
 
 
 class UserUpdate(BaseModel):
-    full_name: str | None = Field(default=None, min_length=1, max_length=255)
-    password: str | None = Field(default=None, min_length=8, max_length=128)
+    full_name: Name | None = None
+    password: Password | None = None
     role: RoleName | None = None
     is_active: bool | None = None
 
 
 class UserRead(ORMModel):
-    id: int
+    id: UUID
     email: EmailStr
     full_name: str
     role: str
@@ -45,17 +101,10 @@ class UserRead(ORMModel):
     is_active: bool
     created_at: datetime
 
+    @field_validator("role", mode="before")
     @classmethod
-    def from_user(cls, user) -> "UserRead":
-        return cls(
-            id=user.id,
-            email=user.email,
-            full_name=user.full_name,
-            role=user.role.name,
-            permissions=user.permissions,
-            is_active=user.is_active,
-            created_at=user.created_at,
-        )
+    def role_name(cls, v):
+        return v if isinstance(v, str) else v.name
 
 
 # --- Roles & permissions ---
@@ -65,19 +114,19 @@ class PermissionRead(ORMModel):
 
 
 class RoleCreate(BaseModel):
-    name: str = Field(min_length=1, max_length=32, pattern=r"^[a-z0-9_-]+$")
-    description: str | None = Field(default=None, max_length=255)
-    permissions: list[str] = []
+    name: RoleName
+    description: Description | None = None
+    permissions: PermissionCodes = []
 
 
 class RoleUpdate(BaseModel):
-    name: str | None = Field(default=None, min_length=1, max_length=32, pattern=r"^[a-z0-9_-]+$")
-    description: str | None = Field(default=None, max_length=255)
-    permissions: list[str] | None = None
+    name: RoleName | None = None
+    description: Description | None = None
+    permissions: PermissionCodes | None = None
 
 
 class RoleRead(BaseModel):
-    id: int
+    id: UUID
     name: str
     description: str | None
     is_system: bool
@@ -86,28 +135,46 @@ class RoleRead(BaseModel):
 
 
 # --- Documents ---
+class DocumentListParams(PageParams):
+    q: SearchText = None
+    role: Annotated[RoleName | None, BeforeValidator(_blank_to_none)] = Field(
+        None, description="Only documents shared with this role"
+    )
+
+
+class DocumentUploadForm(BaseModel):
+    roles: RoleNames = Field(description="Role names allowed to see this document")
+    title: Annotated[Name | None, BeforeValidator(_blank_to_none)] = None
+
+
+class DocumentUpdate(BaseModel):
+    title: Name | None = None
+    roles: RoleNames | None = None
+
+
 class UploaderRead(ORMModel):
-    id: int
+    id: UUID
     full_name: str
 
 
 class DocumentRead(ORMModel):
-    id: int
+    id: UUID
     title: str
     filename: str
     mime_type: str
     size_bytes: int
     uploader: UploaderRead | None
+    roles: list[str]
     created_at: datetime
     updated_at: datetime
 
+    @field_validator("roles", mode="before")
+    @classmethod
+    def role_names(cls, v):
+        return sorted(r if isinstance(r, str) else r.name for r in v)
 
-class DocumentUpdate(BaseModel):
-    title: str = Field(min_length=1, max_length=255)
 
-
-class Page[T](BaseModel):
-    items: list[T]
-    total: int
-    page: int
-    size: int
+class DownloadFile(BaseModel):
+    path: str
+    filename: str
+    media_type: str

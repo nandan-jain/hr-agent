@@ -6,7 +6,7 @@ export type Role = string;
 export type Permission = { code: string; description: string | null };
 
 export type RoleInfo = {
-  id: number;
+  id: string;
   name: string;
   description: string | null;
   is_system: boolean;
@@ -17,7 +17,7 @@ export type RoleInfo = {
 export type RoleInput = { name: string; description: string; permissions: string[] };
 
 export type User = {
-  id: number;
+  id: string;
   email: string;
   full_name: string;
   role: Role;
@@ -27,12 +27,13 @@ export type User = {
 };
 
 export type Doc = {
-  id: number;
+  id: string;
   title: string;
   filename: string;
   mime_type: string;
   size_bytes: number;
-  uploader: { id: number; full_name: string } | null;
+  uploader: { id: string; full_name: string } | null;
+  roles: string[];
   created_at: string;
   updated_at: string;
 };
@@ -101,35 +102,36 @@ export const api = {
   createUser: (body: { email: string; full_name: string; password: string; role: Role }) =>
     json<User>("/users", { method: "POST", body: JSON.stringify(body) }),
   updateUser: (
-    id: number,
+    id: string,
     body: Partial<{ full_name: string; password: string; role: Role; is_active: boolean }>,
   ) => json<User>(`/users/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
-  deleteUser: (id: number) => json<void>(`/users/${id}`, { method: "DELETE" }),
+  deleteUser: (id: string) => json<void>(`/users/${id}`, { method: "DELETE" }),
 
   listPermissions: () => json<Permission[]>("/permissions"),
   listRoles: () => json<RoleInfo[]>("/roles"),
   createRole: (body: RoleInput) =>
     json<RoleInfo>("/roles", { method: "POST", body: JSON.stringify(body) }),
-  updateRole: (id: number, body: Partial<RoleInput>) =>
+  updateRole: (id: string, body: Partial<RoleInput>) =>
     json<RoleInfo>(`/roles/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
-  deleteRole: (id: number) => json<void>(`/roles/${id}`, { method: "DELETE" }),
+  deleteRole: (id: string) => json<void>(`/roles/${id}`, { method: "DELETE" }),
 
   listDocs: (q = "", page = 1) =>
     json<Page<Doc>>(`/documents?${new URLSearchParams({ q, page: String(page) })}`),
-  uploadDoc: (file: File, title?: string) => {
+  uploadDoc: (file: File, roles: string[], title?: string) => {
     const form = new FormData();
     form.append("file", file);
+    roles.forEach((r) => form.append("roles", r));
     if (title) form.append("title", title);
     return json<Doc>("/documents", { method: "POST", body: form });
   },
-  renameDoc: (id: number, title: string) =>
-    json<Doc>(`/documents/${id}`, { method: "PATCH", body: JSON.stringify({ title }) }),
-  replaceDoc: (id: number, file: File) => {
+  updateDoc: (id: string, body: { title?: string; roles?: string[] }) =>
+    json<Doc>(`/documents/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  replaceDoc: (id: string, file: File) => {
     const form = new FormData();
     form.append("file", file);
     return json<Doc>(`/documents/${id}`, { method: "PUT", body: form });
   },
-  deleteDoc: (id: number) => json<void>(`/documents/${id}`, { method: "DELETE" }),
+  deleteDoc: (id: string) => json<void>(`/documents/${id}`, { method: "DELETE" }),
   downloadDoc: async (doc: Doc) => {
     const res = await request(`/documents/${doc.id}/download`);
     const url = URL.createObjectURL(await res.blob());
