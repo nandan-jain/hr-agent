@@ -1,0 +1,77 @@
+ACME TECHNOLOGIES LEAVE POLICY
+
+Document number: HR-POL-001
+Version: 4.0
+Effective date: 1 April 2026
+Policy owner: HR Operations (hr@acme.example)
+Applies to: All full-time employees and interns of Acme Technologies Private Limited in India.
+
+1. Purpose and Scope
+
+This policy explains the types of leave available to Acme Technologies employees in India, how leave is earned, and how to apply for it. It applies to all full-time employees and interns working from the Bengaluru, Pune and Gurugram offices and to employees approved for full remote work. Contract staff follow the leave terms written in their contract with the staffing agency.
+
+2. Leave Year and Credit
+
+The leave year runs from 1 April to 31 March. Leave balances are credited monthly on the 1st of each month. Employees who join after the 15th of a month receive leave credit for that month from the following month. Leave balances can be checked on the Acme HR Portal (hr.acme.example) under Leave, then My Balance.
+
+3. Types of Leave
+
+3.1 Earned Leave
+
+Full-time employees earn 18 days of Earned Leave (EL) per year, credited at 1.5 days per month. Up to 30 days of unused EL can be carried forward to the next leave year. Any balance above 30 days lapses on 31 March and is not paid out. EL longer than 3 consecutive working days must be applied for at least 7 days in advance. Up to 15 days of EL can be encashed at the time of exit, calculated on basic salary. EL cannot be encashed while in service.
+
+3.2 Casual Leave
+
+Full-time employees get 8 days of Casual Leave (CL) per year. CL is meant for short personal needs and can be taken for a maximum of 3 consecutive days. CL cannot be carried forward and cannot be encashed. CL cannot be combined with EL in the same continuous absence.
+
+3.3 Sick Leave
+
+Full-time employees get 10 days of Sick Leave (SL) per year. A medical certificate from a registered medical practitioner is required for sick leave of more than 2 consecutive days. Unused SL can be carried forward up to a maximum of 20 days. SL cannot be encashed. SL may also be used to care for a sick spouse, child or parent for up to 5 days in a leave year.
+
+3.4 Interns
+
+Interns get 1 day of paid leave per month of internship, usable as casual or sick leave. Unused intern leave lapses at the end of the internship and is not encashed. Interns are not eligible for EL, marriage leave or leave encashment.
+
+3.5 Maternity Leave
+
+Eligible employees get 26 weeks of paid maternity leave for the first two children, as per the Maternity Benefit Act, 1961. For the third child onwards, maternity leave is 12 weeks. Up to 8 weeks of maternity leave may be taken before the expected date of delivery. Employees who adopt a child below 3 months of age or who become mothers through surrogacy get 12 weeks of paid leave. After maternity leave, employees may opt for up to 3 months of work from home, subject to manager approval. Details on the creche allowance and the return-to-work programme are in the Parental Benefits Policy.
+
+3.6 Paternity Leave
+
+Employees get 10 working days of paid paternity leave, to be taken within 3 months of the child's birth or adoption. Paternity leave can be taken in up to two parts.
+
+3.7 Bereavement Leave
+
+Employees get up to 5 working days of paid leave on the death of an immediate family member. Immediate family means spouse, child, parent, sibling, parent-in-law and grandparent.
+
+3.8 Marriage Leave
+
+Full-time employees get 5 working days of paid leave for their own marriage, available once during employment. It must be taken within 1 month of the marriage date.
+
+3.9 Compensatory Off
+
+Employees who are asked by their manager to work on a weekend or public holiday get one compensatory off (comp-off) for each full day worked. Comp-off must be used within 60 days and lapses after that. Comp-off is not given to employees who receive overtime pay for the same day. See the Overtime and Shift Allowance Policy.
+
+3.10 Loss of Pay
+
+If the leave balance is exhausted, further absence is treated as Loss of Pay (LOP) and deducted from salary at the rate of one day's gross salary for each day of absence. Unauthorised absence for more than 3 consecutive working days without informing the manager may lead to action under the Disciplinary Action Policy.
+
+4. How to Apply for Leave
+
+Apply on the Acme HR Portal under Leave, then Apply. Choose the leave type, dates and a short reason. The request goes to the reporting manager, who must approve or reject it within 2 working days. If the manager does not act, the request is escalated to the skip-level manager. Unplanned leave for sickness or emergencies must be informed to the manager by 10:00 AM on the same day and applied for on the portal within 2 working days of returning.
+
+5. Sandwich Rule
+
+If leave is taken on both the Friday and the following Monday, the weekend in between is not counted as leave. Public holidays falling between two leave days are also not counted.
+
+6. Leave During Notice Period
+
+Earned Leave cannot be taken during the notice period without HR approval. Sick leave during the notice period requires a medical certificate for any duration. Leave taken during the notice period without approval extends the last working day by the same number of days.
+
+7. Long Leave and Sabbatical
+
+Leave beyond the balances in this policy, including unpaid long leave and sabbaticals, is covered by the Sabbatical and Unpaid Leave Policy.
+
+8. Contact
+
+For leave-related questions, contact hr@acme.example or raise a ticket under HR, then Leave, on the HR Portal.

@@ -1,0 +1,39 @@
+ACME TECHNOLOGIES INCOME TAX DECLARATION GUIDE FY2026-27
+
+Document number: FIN-GDE-001
+Version: 1.0
+Effective date: 1 April 2026
+Policy owner: Payroll (payroll@acme.example)
+Applies to: All full-time employees in India.
+
+1. Purpose
+
+Acme deducts income tax at source (TDS) from salary every month. This guide explains how to choose a tax regime and declare investments so that the correct tax is deducted. This guide is not tax advice. Employees should consult a tax advisor for their personal situation.
+
+2. Choosing a Tax Regime
+
+Employees choose between the new tax regime and the old tax regime on the HR Portal under Payroll, then Tax Declaration, by 30 April. The new regime is the default if no choice is made. The regime chosen for TDS can be changed once more when filing proofs in January. Employees may still choose a different regime when filing their own income tax return.
+
+3. Investment Declaration
+
+Employees using the old regime declare their planned investments and expenses by 30 April. Common declarations include investments under section 80C such as PPF, ELSS mutual funds and life insurance premiums; health insurance premiums under section 80D; house rent for HRA exemption; and interest on a home loan. The declared amounts are used to estimate TDS from April to December.
+
+4. Submitting Proofs
+
+Proofs of all declared investments and expenses must be uploaded on the HR Portal between 1 December and 15 January. If proofs are not submitted by 15 January, the declarations are ignored and the remaining tax is deducted in the salaries for February and March.
+
+5. House Rent Allowance
+
+To claim HRA exemption, upload rent receipts and the rental agreement. If the annual rent is more than 1,00,000 rupees, the landlord's PAN is mandatory.
+
+6. Previous Employer Income
+
+Employees who join during the financial year must declare their income and TDS from their previous employer in Form 12B within 30 days of joining. Otherwise, tax may be under-deducted, and the employee will have to pay the difference when filing their return.
+
+7. Form 16
+
+Form 16, which shows the salary paid and tax deducted for the year, is published on the HR Portal by 15 June each year.
+
+8. Help
+
+Acme runs tax help sessions with an external tax consultant in April and December. Questions about TDS can be raised under Payroll, then Tax, on the HR Portal.

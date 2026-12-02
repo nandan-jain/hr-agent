@@ -1,0 +1,44 @@
+ACME TECHNOLOGIES NEW JOINER ONBOARDING GUIDE
+
+Document number: HR-GDE-001
+Version: 2.0
+Effective date: 1 April 2026
+Policy owner: Talent Acquisition and HR Operations (onboarding@acme.example)
+Applies to: All new full-time employees and interns.
+
+1. Before Day 1
+
+Complete the pre-joining form on the HR Portal and upload your PAN card, Aadhaar, educational certificates, previous employer relieving letter and a cancelled cheque for salary credit. Background verification starts once these documents are uploaded, as described in the Background Verification Policy. Your laptop is either shipped to your home address or handed over on Day 1.
+
+2. Day 1
+
+Report to the front desk at 9:30 AM with a government photo ID. Collect your ID card and laptop from the IT counter. Attend the induction session from 10:30 AM to 1:00 PM, which covers the company overview, policies and tools. Meet your manager and your onboarding buddy, who will help you for the first 30 days.
+
+3. First Week
+
+Set up multi-factor authentication for email, VPN and the HR Portal, as described in the IT and Security Policy. Complete the mandatory e-learning on the Learning Portal within 7 days: Information Security, POSH Awareness and Code of Conduct. Join your team's Slack channels and the company-wide #announcements channel. Agree on your 30-60-90 day goals with your manager by the end of the first week.
+
+4. First 90 Days
+
+Your manager holds check-ins at 30, 60 and 90 days. HR sends a short new joiner survey on day 45. New joiners are invited to a meeting with the department head in their second month.
+
+5. Probation
+
+Full-time employees have a 3-month probation period. Interns are not on probation. Details are in the Probation and Confirmation Policy. The notice period during probation is 15 days. After confirmation, it is 60 days for L1 to L4 and 90 days for L5 and above.
+
+6. Payroll Basics
+
+Salary is credited on the last working day of every month. Payslips are available on the HR Portal under Payroll, then Payslips. Submit investment declarations for tax by 30 April and proofs by 15 January. If you join after the 20th of a month, your first salary is paid with the next month's payroll.
+
+7. Benefits Enrolment
+
+Group health insurance starts from Day 1. Add dependants within 30 days of joining, as described in the Benefits Policy. Provident Fund is deducted at 12 percent of basic salary, with an equal employer contribution. Transfer your previous PF account using your UAN within 3 months.
+
+8. Key Contacts
+
+HR queries: hr@acme.example.
+IT issues: it-helpdesk@acme.example or extension 4357.
+Payroll: payroll@acme.example.
+Travel desk: travel@acme.example.
+Facilities: facilities@acme.example.
+POSH Internal Committee: ic@acme.example.

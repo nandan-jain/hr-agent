@@ -1,0 +1,35 @@
+ACME TECHNOLOGIES EMPLOYEE REFERRAL POLICY
+
+Document number: TA-POL-002
+Version: 1.4
+Effective date: 1 April 2026
+Policy owner: Talent Acquisition (referrals@acme.example)
+Applies to: All full-time employees.
+
+1. Purpose
+
+Acme encourages employees to refer people they know for open positions. Referred candidates go through the same selection process as other candidates.
+
+2. How to Refer
+
+Submit the candidate's resume on the HR Portal under Referrals, then Refer a Candidate, against a specific open position. The candidate's consent must be taken before sharing their details. A referral is valid for 6 months from the date of submission. If the same candidate is referred by more than one employee, the first valid referral counts.
+
+3. Referral Bonus
+
+The referral bonus is 50,000 rupees for hires at L1 to L3 and 1,00,000 rupees for hires at L4 and above. Hard-to-fill roles marked as hot jobs on the portal carry a 50 percent higher bonus. The bonus is paid with the salary of the month after the new hire completes 90 days of employment. Both the referrer and the new hire must be employed on the payment date.
+
+4. Who Is Not Eligible
+
+The referral bonus is not paid to members of the Talent Acquisition team, to the hiring manager for the role, to anyone in the interview panel for the candidate, or to department heads and above. No bonus is paid for referring former Acme employees who left less than 12 months ago, interns, or candidates already in the hiring database in the last 6 months.
+
+5. Campus and Intern Referrals
+
+Referrals for interns and campus hires do not carry a bonus, but referrers receive recognition points under the Rewards and Recognition Policy.
+
+6. Tax
+
+The referral bonus is taxable and paid through payroll.
+
+7. Status Tracking
+
+Referrers can track the status of their referrals on the HR Portal. Talent Acquisition updates the status within 5 working days of each stage.

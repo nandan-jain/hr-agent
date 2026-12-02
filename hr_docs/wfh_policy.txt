@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES WORK FROM HOME AND HYBRID WORK POLICY
+
+Document number: HR-POL-003
+Version: 2.1
+Effective date: 1 April 2026
+Policy owner: HR Operations (hr@acme.example)
+Applies to: All full-time employees in India.
+
+1. Hybrid Model
+
+Acme follows a hybrid work model. Employees work from the office 3 days a week, on Tuesday, Wednesday and Thursday, and may work from home on Monday and Friday. Teams can agree on different office days with their department head's approval, as long as each employee is in the office at least 3 days a week.
+
+2. Eligibility
+
+All full-time employees who have completed their probation period of 3 months are eligible for hybrid work. Interns and employees on probation must work from the office 5 days a week. Roles that need physical presence, such as facilities, front desk, lab teams and IT field support, are not eligible for hybrid work.
+
+3. Full Remote Work
+
+Full remote work is allowed only in exceptional cases, such as a medical reason or the relocation of a spouse. It needs approval from both the department head and HR. Full remote approval is valid for a maximum of 6 months and must be renewed after that. Employees on full remote work must still attend the office for their annual review discussion and for team events when asked, with travel paid as per the Travel and Expense Policy. Full remote work from outside India is not allowed because of tax and data protection rules.
+
+4. Extra WFH Days
+
+Employees can take up to 4 additional WFH days per month beyond the hybrid schedule, with manager approval on the HR Portal under Attendance, then WFH Request. Unused WFH days do not carry forward to the next month.
+
+5. Working Hours and Availability
+
+Core hours are 11:00 AM to 4:00 PM IST. Employees must be reachable on Slack and email during core hours. Employees must keep their camera on for team meetings unless there is a bandwidth issue. Working hours on WFH days are the same as office days, as described in the Attendance and Working Hours Policy.
+
+6. Home Office Setup Allowance
+
+Eligible employees receive a one-time home office allowance of 15,000 rupees for a chair, desk or monitor. Claims must be made within 3 months of becoming eligible, with bills, on the Expense Portal. A monthly internet reimbursement of up to 1,000 rupees is paid to hybrid and remote employees. See the Mobile Phone and Internet Reimbursement Policy for details.
+
+7. Security While Working From Home
+
+Use only company-issued laptops for work. Always connect to the Acme VPN when accessing internal systems. Do not work on confidential documents in public places such as cafes or co-working spaces. Lock the laptop screen whenever you step away, even at home. See the IT and Security Policy for more details.
+
+8. Health and Safety at Home
+
+Employees should set up a workspace with a proper chair and screen height. The ergonomic checklist on the Learning Portal is recommended for all hybrid employees. Work-related injuries at home during working hours must be reported to HR within 48 hours.
+
+9. Misuse
+
+Repeated unavailability during core hours or misuse of WFH may lead to WFH privileges being withdrawn by the manager in consultation with HR. Serious misuse, such as working for another employer during working hours, is handled under the Conflict of Interest Policy and the Disciplinary Action Policy.

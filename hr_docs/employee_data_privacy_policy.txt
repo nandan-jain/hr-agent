@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES EMPLOYEE DATA PRIVACY POLICY
+
+Document number: LGL-POL-005
+Version: 2.0
+Effective date: 1 January 2026
+Policy owner: Data Protection Officer (privacy@acme.example)
+Applies to: Personal data of job applicants, employees, interns, former employees and their dependants.
+
+1. Purpose
+
+Acme collects and uses personal data about employees to manage employment. This policy explains what data is collected, why, who can see it, and the rights employees have under the Digital Personal Data Protection Act, 2023.
+
+2. Data Collected
+
+Acme collects identity data such as name, date of birth, PAN and Aadhaar; contact details; bank account details; educational and employment history; background verification results; salary, tax and benefits data; dependant details for insurance; attendance and leave records; performance reviews; and IT usage logs. Health data is collected only where needed, such as for medical leave certificates, insurance claims or workplace accommodations.
+
+3. Purposes
+
+Personal data is used for payroll, benefits, statutory compliance, performance management, security, and communication with employees. Acme does not sell employee data.
+
+4. Access
+
+Employee data is accessed only by people who need it for their job. Salary data is restricted to Payroll, the Compensation team and HR leadership. Managers can see their team members' leave, attendance and performance data, but not salary, health or bank details. Medical information shared with HR is kept separately from the employee's main HR file.
+
+5. Third Parties
+
+Acme shares data with service providers such as the payroll processor, insurer and TPA, background verification vendor and travel desk, under contracts that require them to protect it. Data is shared with government authorities only when required by law.
+
+6. Employee Rights
+
+Employees can view most of their personal data on the HR Portal. They can ask for a copy of their data, ask for corrections, and raise a complaint by emailing privacy@acme.example. Requests are answered within 30 days.
+
+7. Retention
+
+Employee records are kept for 8 years after exit to meet legal and tax requirements, after which they are deleted or anonymised. Candidate data is kept for 12 months after the hiring decision.
+
+8. Employee Responsibilities
+
+Employees who handle other people's personal data must keep it confidential, use it only for the purpose it was collected for, and never share it on personal devices, personal email or public AI tools. Sharing a colleague's health or personal information without their consent is a breach of this policy.
+
+9. Data Breaches
+
+Any suspected leak of personal data must be reported to security@acme.example immediately. Acme notifies affected individuals and the Data Protection Board as required by law.

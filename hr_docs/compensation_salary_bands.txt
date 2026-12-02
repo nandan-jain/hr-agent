@@ -1,0 +1,46 @@
+ACME TECHNOLOGIES COMPENSATION STRUCTURE AND SALARY BANDS FY2026-27
+
+Classification: Confidential. Restricted to the Compensation team, HR leadership and administrators.
+Document number: HR-CNF-001
+Version: 1.0
+Effective date: 1 April 2026
+Policy owner: Compensation and Benefits (comp-ben@acme.example)
+
+1. Salary Structure
+
+Annual cost to company (CTC) is made up of the following components. Basic salary is 40 percent of CTC. House rent allowance (HRA) is 50 percent of basic in metro cities and 40 percent of basic in non-metro cities. Employer Provident Fund contribution is 12 percent of basic. The special allowance is the balancing component. Variable pay or performance bonus is 10 percent of CTC for L1 to L4, 15 percent for L5 and L6, and 25 percent for L7 and above.
+
+2. Salary Bands
+
+All figures are annual CTC in lakh rupees.
+Interns receive a stipend of 40,000 rupees per month, equal to 4.8 lakh per year.
+L1 Associate Engineer: minimum 8, midpoint 10, maximum 12.
+L2 Software Engineer: minimum 12, midpoint 15, maximum 18.
+L3 Senior Software Engineer: minimum 18, midpoint 24, maximum 30.
+L4 Staff Engineer or Engineering Manager: minimum 30, midpoint 38, maximum 46.
+L5 Senior Manager or Principal Engineer: minimum 45, midpoint 55, maximum 65.
+L6 Director: minimum 65, midpoint 80, maximum 95.
+L7 Vice President: minimum 95, midpoint 120, maximum 150.
+Non-engineering roles at the same level use the same bands, except Sales, which has a separate commission plan.
+
+3. Increment Matrix
+
+The FY2026-27 increment budget is 9 percent on average.
+Rating 5, Exceptional: increment of 15 to 20 percent.
+Rating 4, Exceeds: increment of 10 to 14 percent.
+Rating 3, Meets: increment of 6 to 9 percent.
+Rating 2, Partially meets: increment of 0 to 3 percent.
+Rating 1, Does not meet: no increment.
+Promotion increments are an additional 10 to 15 percent on top of the rating increment. An employee whose salary is above the band maximum receives the increment as a one-time lump sum instead of a base salary increase.
+
+4. Leadership Compensation
+
+This section is restricted. All names, IDs and PAN numbers below are fictional sample data.
+Rohan Mehta, Chief Executive Officer, annual CTC 3,20,00,000 rupees, employee ID ACM0001, PAN ABCPM1234K.
+Ananya Iyer, Chief Technology Officer, annual CTC 2,40,00,000 rupees, employee ID ACM0002, PAN BCDPI5678L.
+Vikram Desai, Chief Financial Officer, annual CTC 2,10,00,000 rupees, employee ID ACM0003, PAN CDEPD9012M.
+Priya Nair, Head of HR, annual CTC 1,10,00,000 rupees, employee ID ACM0014, PAN DEFPN3456N.
+
+5. Rules
+
+Salary information must never be shared with anyone outside the Compensation team. Offers outside the salary band need approval from the CHRO and CFO. Retention bonuses above 10 percent of CTC need CEO approval.

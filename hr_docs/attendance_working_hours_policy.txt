@@ -1,0 +1,47 @@
+ACME TECHNOLOGIES ATTENDANCE AND WORKING HOURS POLICY
+
+Document number: HR-POL-008
+Version: 2.0
+Effective date: 1 April 2026
+Policy owner: HR Operations (hr@acme.example)
+Applies to: All full-time employees and interns in India.
+
+1. Working Week
+
+The standard working week is Monday to Friday. Saturday and Sunday are weekly offs, except for employees on rotational shifts, whose weekly offs are set in the shift roster.
+
+2. Working Hours
+
+The standard working day is 9 hours including a 1-hour lunch break, giving 8 working hours a day and 40 working hours a week. Employees may choose a start time between 8:00 AM and 11:00 AM, as long as they are available during core hours of 11:00 AM to 4:00 PM IST.
+
+3. Recording Attendance
+
+On office days, attendance is recorded automatically when the ID card is swiped at the office entrance. On WFH days, employees mark attendance on the HR Portal under Attendance, then Web Check-in, by 11:00 AM. A day with no swipe and no web check-in is marked as absent until regularised.
+
+4. Regularisation
+
+If attendance is missing because of a forgotten ID card, a client visit or a system issue, the employee must raise a regularisation request on the HR Portal within 5 working days. The manager approves it. More than 3 regularisation requests in a month are reported to HR.
+
+5. Late Arrival
+
+Arriving after 11:00 AM without informing the manager is counted as a late mark. Three late marks in a month lead to a half day of Casual Leave being deducted. If no CL is available, the deduction is treated as Loss of Pay.
+
+6. Half Day
+
+An employee who works less than 4.5 hours on a day is marked as present for a half day. The other half must be covered by leave.
+
+7. Breaks
+
+Employees are entitled to a 1-hour lunch break and two short breaks of 15 minutes each. Nursing mothers get two additional nursing breaks of 30 minutes each until the child is 15 months old, as provided under the Maternity Benefit Act.
+
+8. Extended Hours
+
+Employees should not regularly work more than 9 hours a day or 48 hours a week. Managers must not schedule meetings after 7:00 PM IST except for teams working with customers in other time zones. Work beyond normal hours is covered by the Overtime and Shift Allowance Policy.
+
+9. Right to Disconnect
+
+Employees are not expected to reply to emails or Slack messages after 8:00 PM IST, on weekends or on leave, unless they are on an approved on-call roster.
+
+10. Absence Without Information
+
+Absence for 3 consecutive working days without informing the manager is treated as unauthorised absence. HR will try to reach the employee by phone and email. Absence for 7 consecutive working days without contact may be treated as abandonment of employment under the Disciplinary Action Policy.

@@ -1,0 +1,39 @@
+ACME TECHNOLOGIES SALARY ADVANCE AND EMPLOYEE LOAN POLICY
+
+Document number: FIN-POL-004
+Version: 1.2
+Effective date: 1 April 2026
+Policy owner: Finance and Payroll (payroll@acme.example)
+Applies to: Confirmed full-time employees.
+
+1. Purpose
+
+Acme offers salary advances and interest-free loans to help employees with genuine financial emergencies.
+
+2. Salary Advance
+
+Confirmed employees can request a salary advance of up to one month's net salary once in a financial year. The advance is recovered from salary in up to 3 equal monthly instalments, starting from the month after it is paid. No interest is charged.
+
+3. Emergency Loan
+
+For serious emergencies, such as a medical emergency in the immediate family, a natural disaster affecting the employee's home, or a death in the family, employees with at least 1 year of service can request an interest-free loan of up to 3 months' gross salary, capped at 3,00,000 rupees. The loan is recovered in up to 12 equal monthly instalments.
+
+4. How to Apply
+
+Requests are made on the HR Portal under Payroll, then Advance or Loan Request. The request needs approval from the manager and the HR business partner, and loans also need approval from the Finance Controller. Supporting documents, such as hospital bills, may be requested. Approved amounts are paid within 5 working days.
+
+5. Limits
+
+An employee can have only one active advance or loan at a time. A new request can be made only after the previous one is fully repaid. Employees on notice period or on a Performance Improvement Plan are not eligible.
+
+6. Recovery on Exit
+
+Any outstanding balance is recovered in full from the full and final settlement. If the settlement is not enough, the employee must repay the balance before the relieving letter is issued.
+
+7. Tax
+
+As required by tax rules, interest-free loans above 20,000 rupees may be treated as a taxable perquisite, except for loans for medical treatment of specified diseases.
+
+8. Confidentiality
+
+Advance and loan requests are confidential and visible only to the approvers and Payroll.

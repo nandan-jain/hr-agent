@@ -473,7 +473,7 @@
                   "key": "file",
                   "type": "file",
                   "src": [],
-                  "description": "Pick a file, e.g. hr_docs/leave_policy.md"
+                  "description": "Pick a file, e.g. hr_docs/leave_policy.txt"
                 },
                 {
                   "key": "roles",

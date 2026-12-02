@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES OFFICE FACILITIES AND VISITOR POLICY
+
+Document number: FAC-POL-002
+Version: 1.6
+Effective date: 1 April 2026
+Policy owner: Facilities (facilities@acme.example)
+Applies to: All employees, interns and visitors at the Bengaluru, Pune and Gurugram offices.
+
+1. Office Hours and Access
+
+Offices are open from 7:00 AM to 10:00 PM on working days. Access outside these hours, or on weekends, needs prior approval from the manager, requested through Facilities. Entry is by ID card only. Lending your ID card to anyone is not allowed. A lost ID card must be reported to Facilities on the same day, and a replacement card costs 500 rupees.
+
+2. Desks
+
+Offices follow a hot-desking model for hybrid employees. Desks are booked through the Workplace app up to 14 days in advance. Teams have neighbourhood zones so that team members can sit together on common office days. Personal items must not be left on hot desks overnight; lockers are available for each employee.
+
+3. Meeting Rooms
+
+Meeting rooms are booked through Outlook. Bookings that are not checked into within 10 minutes are released automatically. Large rooms for more than 12 people can be booked for a maximum of 2 hours.
+
+4. Cafeteria
+
+Free breakfast, lunch and snacks are served on working days. Lunch is served from 12:30 PM to 2:30 PM. Vegetarian, non-vegetarian and Jain options are available. Employees with dietary needs can contact facilities@acme.example.
+
+5. Parking
+
+Car parking is limited and is allocated by Facilities on a first-come, first-served basis, with priority for employees with disabilities and pregnant employees. Two-wheeler parking is available for all employees. Parking passes must be displayed.
+
+6. Visitors
+
+Visitors must be registered by the host on the Workplace app at least 1 day in advance. Visitors must show a government photo ID at reception, wear a visitor badge, and be escorted by the host at all times. Visitors are not allowed in server rooms or labs. Family members may visit only on Family Day or with Facilities approval.
+
+7. Deliveries
+
+Personal deliveries can be received at the mail room and must be collected the same day. Food deliveries must be collected at reception.
+
+8. Lost and Found
+
+Items found in the office are handed to reception and kept for 30 days.
+
+9. Requests and Complaints
+
+Requests for repairs, cleaning or supplies can be raised in the Workplace app under Facilities Request.

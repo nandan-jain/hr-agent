@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES EMPLOYEE STOCK OPTION PLAN SUMMARY
+
+Document number: CB-POL-001
+Version: 1.0
+Effective date: 1 April 2026
+Policy owner: Compensation and Benefits (esop@acme.example)
+Applies to: Eligible full-time employees who have received an ESOP grant letter.
+
+1. Purpose
+
+The Acme Employee Stock Option Plan 2024 (ESOP 2024) lets eligible employees share in the company's long-term growth. This document is a plain-language summary. If there is any difference, the official ESOP 2024 plan document and the employee's grant letter apply.
+
+2. Eligibility
+
+ESOP grants are given to employees at L4 and above when they join or are promoted, and to selected employees at any level as a reward for exceptional performance. Interns and contractors are not eligible. Not every eligible employee receives a grant; grants are decided by the Compensation Committee.
+
+3. What an Option Is
+
+A stock option is the right to buy one Acme share in the future at a fixed price, called the exercise price, set on the grant date. If the value of the share rises above the exercise price, the option becomes valuable.
+
+4. Vesting
+
+Options vest over 4 years. 25 percent vest on the first anniversary of the grant date, which is called the 1-year cliff. The remaining 75 percent vest in equal quarterly instalments over the next 3 years. Vesting continues during maternity leave and sabbaticals, but stops during unpaid leave of more than 30 days.
+
+5. Exercising Options
+
+Vested options can be exercised through the ESOP portal during exercise windows, which open twice a year in May and November. The employee pays the exercise price and any tax due. When options are exercised, the difference between the fair market value and the exercise price is taxed as a perquisite through payroll.
+
+6. Leaving Acme
+
+Unvested options lapse on the last working day. Vested options must be exercised within 3 months of the last working day, or they lapse. For employees who leave due to death or permanent disability, all options vest immediately and can be exercised within 12 months.
+
+7. Liquidity
+
+Acme is a private company, so shares cannot be sold on a stock exchange. Shares can be sold only through company-approved buyback programs or in the event of an acquisition or public listing. Acme does not promise any buyback or listing.
+
+8. Confidentiality
+
+Individual grant details are confidential and should not be discussed with colleagues.
+
+9. Questions
+
+Questions can be sent to esop@acme.example. Acme does not give tax or investment advice, and employees should consult their own advisor.

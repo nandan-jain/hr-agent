@@ -1,0 +1,39 @@
+ACME TECHNOLOGIES BYOD AND MOBILE DEVICE POLICY
+
+Document number: IT-POL-003
+Version: 1.4
+Effective date: 1 January 2026
+Policy owner: Information Security (security@acme.example)
+Applies to: All employees who use a personal phone or tablet for work, and all employees issued a company phone.
+
+1. Purpose
+
+This policy explains how personal and company mobile devices can be used to access Acme systems safely.
+
+2. What BYOD Allows
+
+Employees may use their personal phone or tablet to access only Outlook email, Slack and the HR Portal mobile app. Access to code repositories, customer systems, internal admin tools and confidential files from personal devices is not allowed. Personal laptops may not be used to access any Acme system.
+
+3. Enrolment
+
+To use a personal device, it must be enrolled in Acme's mobile device management (MDM) app, which creates a separate work profile. The work profile keeps Acme data apart from personal data. Acme can see and manage only the work profile, not personal photos, messages or apps.
+
+4. Device Requirements
+
+The device must run a supported version of iOS or Android, must have a screen lock with a PIN of at least 6 digits or biometric unlock, and must not be rooted or jailbroken.
+
+5. Lost or Stolen Devices
+
+A lost or stolen device with Acme access must be reported to it-helpdesk@acme.example within 24 hours. IT will remotely wipe the work profile. Personal data on the device is not wiped.
+
+6. Company Phones
+
+Employees in roles such as Sales, IT support and senior leadership may be issued a company phone. Company phones remain Acme property and must be returned on exit. Personal use is allowed within reason. International roaming needs prior approval.
+
+7. Exit
+
+When an employee leaves Acme, the work profile on their personal device is removed on the last working day.
+
+8. Reimbursement
+
+Mobile phone bills are reimbursed as described in the Mobile Phone and Internet Reimbursement Policy.

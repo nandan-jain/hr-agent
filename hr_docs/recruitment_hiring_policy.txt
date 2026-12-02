@@ -1,0 +1,47 @@
+ACME TECHNOLOGIES RECRUITMENT AND HIRING POLICY
+
+Document number: TA-POL-001
+Version: 2.0
+Effective date: 1 April 2026
+Policy owner: Talent Acquisition (careers@acme.example)
+Applies to: All hiring for full-time roles, interns and fixed-term contracts in India.
+
+1. Purpose
+
+This policy sets out how Acme opens positions, selects candidates and makes offers in a fair and consistent way.
+
+2. Opening a Position
+
+Hiring managers raise a requisition on the HR Portal under Hiring, then New Requisition. Every requisition needs approval from the department head and Finance. Backfills for employees who have resigned need only department head approval if the level and budget do not change.
+
+3. Internal Candidates First
+
+Open positions at L3 and above are posted internally for 7 days before external hiring starts, as described in the Internal Job Posting Policy.
+
+4. Sourcing
+
+Candidates may come from employee referrals, the careers website, job portals, campus hiring and approved recruitment agencies. Agencies are paid a fee of 8.33 percent of the first-year fixed CTC and are used only for L4 and above or hard-to-fill roles.
+
+5. Interview Process
+
+Most roles have 3 to 4 interview rounds: a screening call by Talent Acquisition, one or two technical or functional rounds, and a hiring manager round. Roles at L5 and above also have a round with the department head. Every interviewer must submit written feedback on the hiring portal within 24 hours of the interview.
+
+6. Fair Hiring
+
+Interview panels for L3 and above must include at least one woman interviewer. Interviewers must not ask about marital status, pregnancy, religion, caste or family plans. Every interviewer must complete the Fair Hiring course on the Learning Portal before taking interviews.
+
+7. Offers
+
+Offers are made within the salary band for the level. Offers outside the band need approval from the CHRO and CFO. A joining bonus may be offered up to 10 percent of fixed CTC, and must be repaid in full if the employee leaves within 12 months.
+
+8. Relatives
+
+Relatives of current employees may be hired, but they cannot report directly or indirectly to their relative, and the relationship must be declared in the application.
+
+9. Background Verification
+
+All offers are subject to background verification as described in the Background Verification Policy.
+
+10. Candidate Data
+
+Candidate personal data is stored in the hiring portal and deleted 12 months after the hiring decision, unless the candidate agrees to keep it for future roles.

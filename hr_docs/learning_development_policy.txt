@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES LEARNING AND DEVELOPMENT POLICY
+
+Document number: HR-POL-014
+Version: 2.3
+Effective date: 1 April 2026
+Policy owner: Learning and Development (learning@acme.example)
+Applies to: All full-time employees. Interns have access to the Learning Portal but no learning budget.
+
+1. Purpose
+
+Acme supports employees in building skills for their current role and for their future careers.
+
+2. Learning Portal
+
+All employees have free access to the Learning Portal (learn.acme.example), which includes mandatory compliance courses, technical courses, leadership programs and licensed online course libraries.
+
+3. Mandatory Training
+
+All employees must complete Information Security, POSH Awareness and Code of Conduct training within 7 days of joining and every year after that. Managers must also complete the New Manager program within 3 months of becoming a manager. Incomplete mandatory training is reported to the manager and may delay the annual review.
+
+4. Annual Learning Budget
+
+Each confirmed full-time employee has a learning budget of 40,000 rupees per financial year for external courses, certifications, conferences and books. The budget cannot be carried forward. Spending needs manager approval in advance on the Expense Portal under Learning. Reimbursement is made after the employee shares proof of completion.
+
+5. Certifications and Service Bond
+
+Certifications that cost more than 1,00,000 rupees, including amounts above the annual budget, need department head approval. The employee signs a 12-month service bond. If the employee leaves within 12 months of completing the certification, the cost is recovered on a pro-rated basis.
+
+6. Higher Education
+
+Employees with at least 2 years of service can apply for support for a part-time degree related to their role, such as an executive MBA. Acme pays up to 50 percent of the tuition fee, up to 3,00,000 rupees in total, with a 24-month service bond. Approval is given by the department head and the CHRO.
+
+7. Study Leave
+
+Employees can take up to 5 days of paid study leave per year for certification exams, with manager approval.
+
+8. Conferences
+
+Employees speaking at a recognised industry conference can have their travel and registration paid under the Travel and Expense Policy, without using their learning budget.
+
+9. Learning Hours
+
+Employees are encouraged to spend at least 40 hours a year on learning. Managers should allow up to 4 hours a month during working hours for learning.

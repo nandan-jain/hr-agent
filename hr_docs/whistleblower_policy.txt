@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES WHISTLEBLOWER POLICY
+
+Document number: LGL-POL-001
+Version: 2.0
+Effective date: 1 October 2025
+Policy owner: Ethics Committee (ethics@acme.example)
+Applies to: Employees, interns, contractors, vendors and customers of Acme.
+
+1. Purpose
+
+Acme wants people to report suspected wrongdoing without fear. This policy explains what can be reported, how, and how whistleblowers are protected.
+
+2. What to Report
+
+Reportable concerns include fraud, bribery or corruption, theft, manipulation of financial records, misuse of company funds, serious breaches of the Code of Conduct, data leaks, violations of law, and risks to health and safety. Personal work grievances should be raised under the Grievance Redressal Policy instead.
+
+3. How to Report
+
+Concerns can be reported through the confidential ethics portal at ethics.acme.example, which is run by an independent third party, by email to ethics@acme.example, or by a letter to the Chair of the Audit Committee at the registered office. The ethics portal allows anonymous reports and gives a case number to follow up without revealing identity.
+
+4. Investigation
+
+The Ethics Committee, made up of the General Counsel, the Head of Internal Audit and the Head of HR, reviews every report within 7 working days. If an investigation is needed, it is assigned to an investigator who is independent of the area concerned. Investigations should be completed within 60 days. Reports involving a member of the Ethics Committee or the CEO go directly to the Chair of the Audit Committee.
+
+5. Protection
+
+Anyone who reports a concern in good faith is protected from retaliation, including dismissal, demotion, harassment or a negative review, even if the concern turns out to be unfounded. Retaliation is a serious disciplinary offence.
+
+6. Confidentiality
+
+The identity of the whistleblower is kept confidential and shared only if required by law or with the whistleblower's consent.
+
+7. False Reports
+
+Knowingly making a false report to harm someone is misconduct and may lead to disciplinary action.
+
+8. Feedback
+
+The whistleblower is told when the investigation is closed. Details of the outcome may be limited to protect the privacy of others.
+
+9. Reporting to the Board
+
+The Ethics Committee reports a summary of all whistleblower cases to the Audit Committee every quarter.

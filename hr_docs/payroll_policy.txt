@@ -1,0 +1,47 @@
+ACME TECHNOLOGIES PAYROLL POLICY
+
+Document number: FIN-POL-002
+Version: 2.0
+Effective date: 1 April 2026
+Policy owner: Payroll (payroll@acme.example)
+Applies to: All full-time employees and interns in India.
+
+1. Pay Cycle
+
+Salary is paid monthly. The payroll period runs from the 1st to the last day of the month. Salary is credited on the last working day of each month to the bank account registered on the HR Portal. If the last working day is a holiday, salary is credited on the previous working day.
+
+2. Payroll Cut-off
+
+Changes that affect salary, such as new joiners, leave without pay, overtime, shift allowance and reimbursements, must be approved by the 20th of the month to be included in that month's payroll. Anything approved after the 20th is processed in the next month.
+
+3. Payslips
+
+Payslips are published on the HR Portal under Payroll, then Payslips, by the 2nd working day of the next month. The payslip shows earnings, deductions, tax deducted at source and year-to-date totals.
+
+4. Deductions
+
+Standard deductions include employee Provident Fund at 12 percent of basic salary, professional tax as per state rules, income tax deducted at source, the premium for parents' top-up health insurance if chosen, and any recovery of salary advance or loan.
+
+5. Bank Account Changes
+
+Employees can change their salary bank account on the HR Portal under Profile, then Bank Details, by uploading a cancelled cheque. Changes made after the 20th apply from the next month. The account must be in the employee's own name or a joint account in which the employee is the first holder.
+
+6. Salary Errors
+
+If you find an error in your salary, raise a ticket under Payroll on the HR Portal within 30 days of the payslip date. Underpayments are corrected in an off-cycle payment within 7 working days. Overpayments are recovered from the next month's salary, or over up to 3 months if the amount is more than 50 percent of the monthly net salary.
+
+7. Off-Cycle Payments
+
+Off-cycle payments are made on the 15th of each month for corrections, joining bonuses and urgent reimbursements approved by Finance.
+
+8. Arrears
+
+Increments and promotions that take effect from a past date are paid as arrears in the next payroll after the letter is issued.
+
+9. Confidentiality
+
+Salary details are confidential. Payroll staff may discuss an employee's salary only with that employee and with authorised HR and Finance staff.
+
+10. Related Documents
+
+See the Income Tax Declaration Guide, the Provident Fund and Gratuity Policy, and the Full and Final Settlement Policy.

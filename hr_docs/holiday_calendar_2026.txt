@@ -1,0 +1,58 @@
+ACME TECHNOLOGIES HOLIDAY CALENDAR 2026
+
+Document number: HR-POL-002
+Version: 1.0
+Effective date: 1 January 2026
+Policy owner: HR Operations (hr@acme.example)
+Applies to: All employees and interns working from the India offices or on approved remote work in India.
+
+1. Overview
+
+Acme offices in Bengaluru, Pune and Gurugram observe 10 fixed public holidays in calendar year 2026. In addition, employees can choose 2 optional (restricted) holidays from the optional list in section 3. The holiday calendar follows the calendar year (January to December), unlike the leave year, which runs from April to March.
+
+2. Fixed Holidays 2026
+
+Republic Day falls on Monday, 26 January 2026.
+Holi falls on Wednesday, 4 March 2026.
+Eid-ul-Fitr falls on Saturday, 21 March 2026.
+Good Friday falls on Friday, 3 April 2026.
+Labour Day and Maharashtra Day fall on Friday, 1 May 2026.
+Independence Day falls on Saturday, 15 August 2026.
+Gandhi Jayanti falls on Friday, 2 October 2026.
+Dussehra falls on Tuesday, 20 October 2026.
+Diwali falls on Sunday, 8 November 2026.
+Christmas falls on Friday, 25 December 2026.
+
+When a fixed holiday falls on a Saturday or Sunday, no substitute holiday is given.
+
+3. Optional Holidays 2026
+
+Employees may choose any 2 of the following optional holidays.
+Makar Sankranti or Pongal on 14 January.
+Maha Shivaratri on 15 February.
+Ugadi or Gudi Padwa on 19 March.
+Ram Navami on 26 March.
+Bakrid or Eid-ul-Adha on 27 May.
+Raksha Bandhan on 28 August.
+Janmashtami on 4 September.
+Ganesh Chaturthi on 14 September.
+Govardhan Puja on 9 November.
+Guru Nanak Jayanti on 24 November.
+
+Optional holidays must be applied for on the HR Portal under Leave, then Optional Holiday, at least 3 days in advance. Unused optional holidays lapse at the end of the calendar year and cannot be carried forward or encashed.
+
+4. Location-Specific Holidays
+
+Where a state government declares a local holiday (for example Kannada Rajyotsava on 1 November in Karnataka), the office in that state follows the local holiday only if the office building is required to close. In that case, the Facilities team announces the closure on the #announcements Slack channel at least 2 days in advance. Employees in other locations work as usual.
+
+5. Working on a Holiday
+
+Employees asked by their manager to work on a fixed holiday get a compensatory off, as described in the Leave Policy, or overtime pay if they are eligible under the Overtime and Shift Allowance Policy. Employees supporting customers in other countries may follow the customer's holiday calendar with department head approval, and then receive an equal number of holidays to use within the same calendar year.
+
+6. Interns
+
+Interns are entitled to all fixed holidays and 1 optional holiday.
+
+7. Contact
+
+For holiday questions, contact hr@acme.example.

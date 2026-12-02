@@ -1,0 +1,42 @@
+ACME TECHNOLOGIES OVERTIME, SHIFT AND ON-CALL ALLOWANCE POLICY
+
+Document number: HR-POL-009
+Version: 1.3
+Effective date: 1 April 2026
+Policy owner: HR Operations and Payroll (payroll@acme.example)
+Applies to: Full-time employees at levels L1 to L3. L4 and above are not eligible for overtime but are eligible for on-call allowance.
+
+1. Purpose
+
+This policy explains how Acme pays employees who work beyond normal hours, in night or rotational shifts, or on an on-call support roster.
+
+2. Overtime
+
+Overtime is work beyond 9 hours in a day or beyond 48 hours in a week that the manager has asked for in advance. Overtime must be approved on the HR Portal under Attendance, then Overtime Request, before the work is done, except in a production emergency, when it must be approved within 2 working days. Overtime is paid at twice the hourly rate of basic salary. Overtime is capped at 50 hours in a quarter for each employee.
+
+3. Shift Allowance
+
+Employees working in approved shifts receive a shift allowance for each day worked in the shift.
+The afternoon shift, starting between 1:00 PM and 4:00 PM, pays 300 rupees per day.
+The night shift, starting between 6:00 PM and 2:00 AM, pays 600 rupees per day.
+Shift allowance is paid with the following month's salary based on the approved roster.
+
+4. Night Shift Transport
+
+Employees on the night shift get company cab pick-up and drop. Women employees on night shifts are dropped first only if another employee is in the cab, and a security guard travels in the cab after 10:00 PM. Cabs are booked through the Transport Desk at transport@acme.example.
+
+5. On-Call Allowance
+
+Employees on an approved on-call roster for production support receive 1,500 rupees for each weekday night and 3,000 rupees for each weekend day or public holiday on call. If an on-call employee works more than 4 hours during an incident on a weekend or holiday, they also get a compensatory off.
+
+6. Working on Holidays
+
+Employees asked to work on a weekend or public holiday may choose either a compensatory off, as described in the Leave Policy, or overtime pay if eligible. They cannot receive both for the same day.
+
+7. Limits
+
+No employee may be placed on night shifts for more than 2 consecutive weeks without at least one week on a day shift, unless they ask for it in writing. Pregnant employees cannot be placed on night shifts.
+
+8. Payment
+
+Overtime, shift and on-call payments are taxable and are shown separately on the payslip.

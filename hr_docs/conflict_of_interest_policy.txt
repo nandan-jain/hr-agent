@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES CONFLICT OF INTEREST AND OUTSIDE EMPLOYMENT POLICY
+
+Document number: LGL-POL-003
+Version: 1.5
+Effective date: 1 October 2025
+Policy owner: Legal and HR (compliance@acme.example)
+Applies to: All employees and interns.
+
+1. Purpose
+
+A conflict of interest happens when a personal interest could influence, or appear to influence, an employee's decisions at Acme. This policy explains what must be disclosed and how conflicts are managed.
+
+2. Common Conflicts
+
+Common conflicts include having a financial interest in a customer, vendor or competitor; a close relative working for a vendor the employee deals with; hiring or managing a relative; taking a second job or running a business; serving on the board of another company; and using Acme's information for personal investment.
+
+3. Moonlighting and Outside Employment
+
+Employees may not work for another company, whether full-time, part-time or freelance, without written approval from HR. Approval will not be given for work for a competitor, customer or vendor of Acme, or for work that uses Acme time, equipment or information. Approved outside work must be done outside Acme working hours.
+
+4. Activities That Do Not Need Approval
+
+Unpaid volunteering, teaching a single guest lecture, writing personal blogs that do not discuss Acme's confidential work, and contributing to open-source projects in personal time without using Acme code do not need approval. Contributing to open source related to Acme's business needs approval from the Engineering leadership.
+
+5. Investments
+
+Employees may invest in listed shares of other companies through mutual funds or normal trading. Holding more than 1 percent of a private company that is a customer, vendor or competitor must be disclosed.
+
+6. Relationships at Work
+
+Employees in a close personal relationship with someone in their reporting line must disclose it to HR so that the reporting line can be changed. Relatives must not influence each other's hiring, pay, promotion or performance rating.
+
+7. How to Disclose
+
+Disclose conflicts on the HR Portal under Compliance, then Conflict of Interest Declaration. All employees must also complete an annual declaration every April, even if they have nothing to declare.
+
+8. Review
+
+HR and Legal review each disclosure within 10 working days and may approve it, approve it with conditions, or ask the employee to end the conflict.
+
+9. Consequences
+
+Failing to disclose a conflict, or working for another employer without approval, is major misconduct under the Disciplinary Action Policy and may lead to termination.

@@ -1,0 +1,56 @@
+ACME TECHNOLOGIES TRAVEL AND EXPENSE POLICY
+
+Document number: FIN-POL-001
+Version: 2.4
+Effective date: 1 April 2026
+Policy owner: Finance (finance@acme.example) and Travel Desk (travel@acme.example)
+Applies to: All full-time employees. Interns may travel only with prior written approval from their manager and HR.
+
+1. Scope
+
+This policy covers business travel and work-related expenses. Relocation on transfer is covered by the Transfer and Relocation Policy.
+
+2. Travel Approval
+
+All business travel must be approved in advance on the Expense Portal (expense.acme.example) under Travel Request. Domestic travel needs manager approval. International travel needs approval from the department head and the CFO. Bookings are made through the company travel desk, not personally, except in emergencies. Flights should be booked at least 14 days in advance where possible.
+
+3. Air and Train Travel
+
+L1 to L3 travel economy class on domestic flights and 3AC on trains.
+L4 and L5 travel economy class, or premium economy for flights longer than 4 hours, and 2AC on trains.
+L6 and above may travel business class on flights longer than 3 hours, and 1AC on trains.
+
+4. Hotel Limits
+
+Hotel limits are per night, including taxes.
+In metro cities (Mumbai, Delhi NCR and Bengaluru), the limit is 6,000 rupees for L1 to L3, 9,000 rupees for L4 and L5, and 14,000 rupees for L6 and above.
+In other cities, the limit is 4,000 rupees for L1 to L3, 6,500 rupees for L4 and L5, and 10,000 rupees for L6 and above.
+Employees who stay with friends or family instead of a hotel receive 1,000 rupees per night.
+
+5. Daily Allowance
+
+For domestic travel, the per diem is 1,500 rupees per day for food and local travel for L1 to L3, and 2,500 rupees per day for L4 and above. For international travel, the per diem is 60 US dollars per day for all grades. No bills are needed for per diem.
+
+6. Local Conveyance
+
+Cabs are reimbursed at actuals for client visits. Late-night cabs after 9:30 PM from office to home are reimbursed for all employees, including interns. Use of a personal car for business is reimbursed at 12 rupees per km, and two-wheelers at 5 rupees per km.
+
+7. Client Entertainment
+
+Meals with clients are reimbursed up to 3,000 rupees per person, with manager approval and the names of attendees on the claim. Gifts to clients follow the Gifts and Hospitality Policy.
+
+8. Claiming Expenses
+
+Claims must be submitted on the Expense Portal within 30 days of the expense date, with original bills or GST invoices. Claims above 50,000 rupees need department head approval. Approved claims are reimbursed with the next salary cycle. Claims submitted after 90 days are not reimbursed.
+
+9. Travel Advance
+
+Employees can request a travel advance of up to 80 percent of the estimated cost for trips longer than 3 days. The advance must be settled within 15 days of returning, or it is recovered from salary.
+
+10. Non-Reimbursable Expenses
+
+Alcohol, personal entertainment, traffic fines, laundry for trips under 3 nights, and upgrades not allowed for your grade are not reimbursed.
+
+11. Misuse
+
+Fake bills or inflated claims are treated as fraud under the Disciplinary Action Policy.

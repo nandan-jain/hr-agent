@@ -1,0 +1,47 @@
+ACME TECHNOLOGIES ANTI-BRIBERY AND ANTI-CORRUPTION POLICY
+
+Document number: LGL-POL-002
+Version: 1.3
+Effective date: 1 October 2025
+Policy owner: Legal and Compliance (compliance@acme.example)
+Applies to: All employees, interns, contractors, agents, consultants and vendors acting on behalf of Acme.
+
+1. Policy Statement
+
+Acme has zero tolerance for bribery and corruption. Employees must never offer, promise, give, request or accept a bribe, directly or through someone else, in any country. This policy follows the Prevention of Corruption Act, 1988, and applicable international laws such as the US Foreign Corrupt Practices Act and the UK Bribery Act.
+
+2. What Is a Bribe
+
+A bribe is anything of value given or received to improperly influence a business decision. It can include cash, gifts, travel, job offers for relatives, donations, discounts or favours. The value does not matter; even a small payment can be a bribe.
+
+3. Facilitation Payments
+
+Small unofficial payments to government officials to speed up routine actions, such as clearing customs or getting a permit, are not allowed. If an employee is asked for such a payment, they must refuse and report it to compliance@acme.example. An exception applies only if the employee faces an immediate threat to personal safety, and the payment must be reported within 24 hours.
+
+4. Government Officials
+
+Extra care is needed when dealing with government officials, including employees of public sector companies. Any gift, meal or hospitality for a government official needs prior written approval from Legal, whatever the value.
+
+5. Third Parties
+
+Agents, resellers and consultants who deal with customers or government on behalf of Acme must go through due diligence by the Compliance team before being engaged, and must sign Acme's anti-bribery clause.
+
+6. Political and Charitable Contributions
+
+Acme does not make political contributions. Charitable donations and CSR spending must be approved by the CSR committee and must never be linked to a business decision.
+
+7. Gifts and Hospitality
+
+Gifts and hospitality must follow the Gifts and Hospitality Policy.
+
+8. Records
+
+All payments must be recorded accurately in Acme's books. Hiding or falsely describing a payment is a violation of this policy.
+
+9. Training
+
+Employees in Sales, Procurement, Finance and leadership must complete anti-bribery training every year.
+
+10. Reporting and Consequences
+
+Concerns must be reported under the Whistleblower Policy. Violations lead to termination and may be reported to the authorities.

@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES GRIEVANCE REDRESSAL POLICY
+
+Document number: HR-POL-015
+Version: 1.4
+Effective date: 1 April 2026
+Policy owner: HR Business Partners (grievance@acme.example)
+Applies to: All employees and interns.
+
+1. Purpose
+
+This policy gives employees a fair and timely way to raise work-related concerns and have them resolved.
+
+2. What Is a Grievance
+
+A grievance is a concern about work conditions, treatment by a manager or colleague, workload, unfair application of a policy, pay or benefits, or the work environment. Complaints of sexual harassment are handled under the POSH Policy. Reports of fraud, bribery or serious misconduct are handled under the Whistleblower Policy.
+
+3. Step 1: Informal Resolution
+
+Employees are encouraged to first raise the concern with their manager. The manager should respond within 5 working days. If the concern is about the manager, the employee can skip this step.
+
+4. Step 2: Formal Grievance
+
+If the concern is not resolved, or if the employee prefers, a formal grievance can be filed on the HR Portal under Help, then Raise a Grievance, or by email to grievance@acme.example. The HR business partner acknowledges it within 2 working days and aims to resolve it within 15 working days. HR may meet both sides and any witnesses.
+
+5. Step 3: Appeal
+
+If the employee is not satisfied with the outcome, they can appeal within 10 working days to the Grievance Committee, made up of a department head from another department, the Head of HR and a senior employee nominated by the employee. The committee gives its decision within 20 working days, and the decision is final within Acme.
+
+6. Accompaniment
+
+The employee may bring a colleague to any formal grievance meeting for support. The colleague cannot be a lawyer.
+
+7. Confidentiality
+
+Grievances are handled confidentially. Information is shared only with people who need it to resolve the grievance.
+
+8. No Retaliation
+
+No employee will face negative consequences for raising a grievance in good faith. Retaliation is a disciplinary offence.
+
+9. Records
+
+HR keeps grievance records for 3 years. A summary of grievance numbers and themes, without names, is shared with leadership every quarter.

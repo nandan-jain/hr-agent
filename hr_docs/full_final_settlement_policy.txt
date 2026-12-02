@@ -1,0 +1,39 @@
+ACME TECHNOLOGIES FULL AND FINAL SETTLEMENT POLICY
+
+Document number: FIN-POL-003
+Version: 1.1
+Effective date: 1 April 2026
+Policy owner: Payroll (payroll@acme.example)
+Applies to: All employees and interns leaving Acme.
+
+1. Purpose
+
+The full and final settlement (FnF) is the final payment made to an employee who leaves Acme. This policy explains what it includes and when it is paid.
+
+2. Timeline
+
+The FnF is processed within 30 days of the last working day, provided exit clearance is complete. If clearance is delayed, the FnF is paid within 15 days of clearance being completed. The FnF statement is emailed to the employee's personal email address.
+
+3. Components Paid
+
+The FnF includes salary for the days worked in the final month, encashment of up to 15 days of Earned Leave calculated on basic salary, gratuity if the employee has completed the eligible service under the Provident Fund and Gratuity Policy, pending approved expense reimbursements, and any pro-rated variable pay if the employee is eligible.
+
+4. Variable Pay on Exit
+
+Employees who leave before the annual variable pay is paid in June are not eligible for that year's variable pay, unless they leave due to restructuring, retirement or death. Sales commission earned on deals closed before the last working day is paid in the FnF.
+
+5. Components Recovered
+
+The following amounts are recovered from the FnF: notice pay for any notice days not served or waived; outstanding salary advances or employee loans; unsettled travel advances; the cost of company assets not returned, at the depreciated value; any joining bonus or relocation support that must be returned under the service conditions in the offer letter; and any certification cost covered by a service bond that has not been completed.
+
+6. Tax
+
+Income tax is deducted on the FnF as per law. Leave encashment and gratuity are taxed according to the exemption limits in force. Form 16 for the year of exit is issued by 15 June of the following year.
+
+7. Provident Fund
+
+PF is not paid as part of the FnF. Employees transfer or withdraw their PF balance directly through the EPFO portal.
+
+8. Disputes
+
+Questions about the FnF statement can be raised by email to payroll@acme.example within 30 days of receiving it. Payroll responds within 10 working days.

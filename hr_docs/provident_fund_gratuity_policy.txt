@@ -1,0 +1,39 @@
+ACME TECHNOLOGIES PROVIDENT FUND AND GRATUITY POLICY
+
+Document number: HR-POL-010
+Version: 1.2
+Effective date: 1 April 2026
+Policy owner: Payroll and Compensation and Benefits (payroll@acme.example)
+Applies to: All full-time employees in India.
+
+1. Provident Fund
+
+All full-time employees are members of the Employees' Provident Fund (EPF) from the date of joining. The employee contributes 12 percent of basic salary every month. Acme contributes an equal 12 percent of basic salary, of which a part goes to the Employees' Pension Scheme as required by law. Contributions are made on the full basic salary, not only on the statutory wage ceiling.
+
+2. Universal Account Number
+
+Each employee has a Universal Account Number (UAN). New joiners must share their existing UAN on the pre-joining form. If they do not have one, Payroll creates a new UAN within 30 days of joining. Employees must link their Aadhaar, PAN and bank account to their UAN on the EPFO portal.
+
+3. Voluntary Provident Fund
+
+Employees can contribute more than 12 percent of basic salary as a Voluntary Provident Fund (VPF) contribution. VPF can be started or changed once a year in April on the HR Portal under Payroll, then VPF. Acme does not match VPF contributions.
+
+4. Transfer and Withdrawal
+
+When changing jobs, employees should transfer their PF balance to the new employer using the EPFO online transfer facility. Partial withdrawals for purposes such as a house purchase, medical treatment, marriage or education are made directly on the EPFO portal under the EPFO rules. Acme approves the employer verification step within 5 working days.
+
+5. Gratuity
+
+Gratuity is paid under the Payment of Gratuity Act, 1972, to employees who complete at least 5 years of continuous service. A period of 4 years and 240 days is counted as 5 years. Gratuity is also paid regardless of service length on death or permanent disability.
+
+6. Gratuity Calculation
+
+Gratuity equals 15 days of last drawn basic salary for each completed year of service, calculated as last drawn basic salary multiplied by 15, multiplied by the number of years of service, divided by 26. A part of a year of 6 months or more is counted as a full year. Gratuity is paid with the full and final settlement and is tax-free up to the limit set by the government, currently 20,00,000 rupees.
+
+7. Nomination
+
+Employees must nominate family members for PF, pension and gratuity within 30 days of joining. Nominations can be updated on the EPFO portal for PF and on the HR Portal for gratuity.
+
+8. Contact
+
+For questions on PF and gratuity, contact payroll@acme.example.

@@ -1,0 +1,55 @@
+ACME TECHNOLOGIES SEPARATION AND EXIT POLICY
+
+Document number: HR-POL-011
+Version: 2.2
+Effective date: 1 April 2026
+Policy owner: HR Operations (exits@acme.example)
+Applies to: All full-time employees and interns.
+
+1. Types of Separation
+
+Separation from Acme can happen through resignation, termination by the company, retirement, end of a fixed-term contract, or death. Separation due to restructuring is covered by a separate confidential procedure managed by HR leadership.
+
+2. Resignation
+
+Employees resign on the HR Portal under Exit, then Resign. The resignation date is the date it is submitted on the portal. The manager and HR business partner are notified automatically. A manager may hold a retention discussion within 3 working days, but the employee is not obliged to withdraw the resignation.
+
+3. Notice Period
+
+The notice period is 15 days during probation, 60 days for confirmed employees at L1 to L4, and 90 days for confirmed employees at L5 and above. Interns must give 7 days' notice.
+
+4. Notice Period Buyout and Early Release
+
+The notice period can be shortened if the manager and HR agree that handover can be completed earlier. For any notice days that are not served and not waived, the employee pays notice pay equal to the basic salary for those days, which is recovered from the full and final settlement. Earned Leave balance cannot be used to shorten the notice period.
+
+5. Withdrawal of Resignation
+
+A resignation can be withdrawn within 15 days of submission with the manager's and HR's approval. After that, withdrawal is at the company's discretion.
+
+6. Handover
+
+The employee must prepare a handover document listing ongoing work, credentials transferred through the approved password vault, and pending items. The manager signs off the handover before the last working day.
+
+7. Exit Clearance
+
+Before the last working day, the employee must get clearance from IT (laptop and accessories), Facilities (ID card and access card), Finance (pending advances and expense claims), Admin (any company phone or SIM) and the manager (handover). Clearance is tracked on the HR Portal under Exit, then Clearance.
+
+8. Exit Interview
+
+HR invites every departing employee to a confidential exit interview in the last 2 weeks of service. Feedback is shared with leadership only in summary form, without names.
+
+9. Termination by the Company
+
+Acme may terminate employment for performance reasons after a PIP, for misconduct under the Disciplinary Action Policy, or for other reasons allowed by the appointment letter. Except for termination for serious misconduct, the employee gets notice or pay in lieu of notice.
+
+10. Documents on Exit
+
+The relieving letter and experience letter are issued on the last working day if clearance is complete, or within 7 days after clearance. The full and final settlement follows the Full and Final Settlement Policy.
+
+11. Post-Exit Obligations
+
+Confidentiality obligations continue after exit. Employees must not solicit Acme customers or employees for 12 months after leaving, as stated in the appointment letter.
+
+12. Rehire
+
+Former employees may apply again as described in the Alumni and Rehire Policy.

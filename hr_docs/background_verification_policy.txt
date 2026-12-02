@@ -1,0 +1,39 @@
+ACME TECHNOLOGIES BACKGROUND VERIFICATION POLICY
+
+Document number: TA-POL-005
+Version: 1.4
+Effective date: 1 April 2026
+Policy owner: Talent Acquisition (bgv@acme.example)
+Applies to: All new full-time employees, interns, rehires and contractors with access to Acme systems.
+
+1. Purpose
+
+Background verification (BGV) confirms that the information given by candidates is accurate and protects Acme, its customers and employees.
+
+2. Checks Performed
+
+The standard checks are identity verification using PAN and Aadhaar, address verification, education verification for the highest qualification, employment verification for the last two employers, a criminal record check through court records, and a database check against global sanctions and fraud lists. Roles in Finance and roles with access to customer financial data also have a credit check. Senior roles at L6 and above have a reference check with two former managers.
+
+3. Consent
+
+BGV is carried out only with the candidate's written consent, given on the pre-joining form. The checks are done by an empanelled third-party vendor.
+
+4. Timing
+
+BGV starts after the offer is accepted and should be completed within 30 days of joining. Candidates may join before BGV is complete, but their employment is conditional on a clear result.
+
+5. Discrepancies
+
+If a discrepancy is found, such as a mismatch in dates of previous employment, HR discusses it with the employee and gives them 7 working days to explain or provide documents. Minor differences, such as dates that differ by less than 2 months, are usually accepted. False information about education or employment, or hiding a relevant criminal conviction, may lead to the offer being withdrawn or employment being ended.
+
+6. Previous Employer Contact
+
+If the candidate is still employed and does not want their current employer contacted, the employment check for that employer is done after joining using the relieving letter.
+
+7. Confidentiality and Retention
+
+BGV reports are confidential and accessible only to Talent Acquisition and HR. Reports are kept for the duration of employment plus 8 years, as described in the Employee Data Privacy Policy.
+
+8. Cost
+
+Acme pays all BGV costs.

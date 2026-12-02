@@ -1,0 +1,43 @@
+ACME TECHNOLOGIES INTELLECTUAL PROPERTY AND CONFIDENTIALITY POLICY
+
+Document number: LGL-POL-006
+Version: 1.3
+Effective date: 1 October 2025
+Policy owner: Legal (legal@acme.example)
+Applies to: All employees, interns, contractors and consultants.
+
+1. Purpose
+
+Acme's products, code, designs, data and know-how are valuable assets. This policy explains who owns work created at Acme and how confidential information must be protected.
+
+2. Ownership of Work
+
+All work created by employees in the course of their employment, during working hours or using Acme equipment, information or resources, belongs to Acme. This includes source code, designs, documents, inventions, processes and product ideas. Employees assign all rights in such work to Acme under the confidentiality and invention assignment agreement signed at joining.
+
+3. Personal Projects
+
+Work created entirely in personal time, without using Acme equipment, code or confidential information, and not related to Acme's business, belongs to the employee. Employees who are unsure whether a personal project is related to Acme's business should ask Legal before starting it.
+
+4. Patents
+
+Employees who believe they have created a patentable invention should submit an invention disclosure on the Legal portal. Employees named as inventors on a patent filed by Acme receive 50,000 rupees on filing and 1,00,000 rupees when the patent is granted.
+
+5. Confidential Information
+
+Confidential information includes source code, product plans, customer lists and contracts, pricing, financial information, salary data, and employee personal data. Employees must use confidential information only for Acme's work, share it only with people who need to know, and not store it on personal devices, personal email or public AI tools.
+
+6. Third-Party Information
+
+Employees must not bring confidential information or code from previous employers to Acme, and must not use it in their work at Acme. Open-source software may be used only if its licence is approved by Legal.
+
+7. After Leaving Acme
+
+Confidentiality obligations continue indefinitely after leaving Acme. On exit, employees must return or delete all Acme information and confirm this in writing during exit clearance.
+
+8. Customer Information
+
+Customer data must be handled according to the customer contract and the IT and Security Policy. Some customers require named employees to sign additional confidentiality agreements.
+
+9. Violations
+
+Unauthorised disclosure of confidential information or theft of intellectual property is gross misconduct and may also lead to legal action.

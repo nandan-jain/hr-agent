@@ -1,0 +1,55 @@
+ACME TECHNOLOGIES CODE OF CONDUCT
+
+Document number: HR-POL-004
+Version: 5.0
+Effective date: 1 October 2025
+Policy owner: HR and Legal (hr@acme.example)
+Applies to: Employees, interns, contractors and consultants of Acme Technologies.
+
+1. Our Values
+
+Acme expects everyone to act with integrity, treat colleagues with respect and protect the trust of customers. Our four values are customer first, ownership, respect and honesty. This code applies to everyone who works for or on behalf of Acme, at the office, at customer sites, at offsites and online.
+
+2. Respectful Workplace
+
+Discrimination based on gender, caste, religion, region, age, disability, sexual orientation, gender identity or marital status is not tolerated. Bullying, abusive language and threats, whether in person, on Slack or on email, are treated as misconduct. Details are in the Equal Opportunity and Anti-Discrimination Policy.
+
+3. Prevention of Sexual Harassment
+
+Acme has zero tolerance for sexual harassment. Complaints are handled by the Internal Committee (IC) under the POSH Policy. Complaints can be sent to ic@acme.example within 3 months of the incident.
+
+4. Conflicts of Interest
+
+Employees must disclose any outside job, business or investment that could conflict with Acme's interests. Moonlighting, meaning working for another company, is not allowed without written approval from HR. Details are in the Conflict of Interest Policy.
+
+5. Gifts and Hospitality
+
+Gifts from vendors or customers above 2,000 rupees in value must be declared to HR and may need to be returned. Details are in the Gifts and Hospitality Policy.
+
+6. Confidentiality
+
+Customer data, source code, financial data and salary information are confidential. Employees must not discuss confidential information outside Acme, including on social media. Confidentiality obligations continue after leaving Acme.
+
+7. Use of Company Assets
+
+Company laptops, phones, software licences and office supplies are for business use. Limited personal use of the laptop, such as checking personal email, is allowed if it does not affect work or security. Company assets must be returned on exit.
+
+8. Social Media
+
+Employees may mention that they work at Acme but must not speak on behalf of the company without approval from the Communications team. See the Social Media Policy.
+
+9. Fair Dealing
+
+Employees must deal fairly with customers, vendors and competitors. Do not make false claims about Acme's products, and do not use a competitor's confidential information even if it is offered.
+
+10. Reporting Concerns
+
+Concerns about fraud, bribery or policy violations can be reported to the manager, HR, or anonymously through the Whistleblower Policy at ethics.acme.example. Whistleblowers acting in good faith are protected from retaliation.
+
+11. Annual Acknowledgement
+
+All employees must read this code and accept it on the Learning Portal when they join and every year in April. Completion is tracked and reported to department heads.
+
+12. Disciplinary Action
+
+Violations may lead to a verbal warning, written warning, suspension or termination depending on severity, as described in the Disciplinary Action Policy. Serious violations such as fraud, harassment or data theft can lead to immediate termination.

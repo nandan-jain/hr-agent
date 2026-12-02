@@ -1,0 +1,51 @@
+ACME TECHNOLOGIES EMPLOYEE BENEFITS POLICY
+
+Document number: HR-POL-006
+Version: 3.0
+Effective date: 1 April 2026
+Policy owner: Compensation and Benefits (benefits@acme.example)
+Applies to: Full-time employees, and interns where stated.
+
+1. Eligibility
+
+Benefits in this policy apply to full-time employees from their date of joining. Interns get only the group health insurance for themselves and late-night cab reimbursement.
+
+2. Group Health Insurance
+
+Acme provides health cover of 5,00,000 rupees per year for the employee, spouse and up to 2 children. The premium is fully paid by Acme. Parents or parents-in-law can be added with a top-up cover of 3,00,000 rupees; the premium for this top-up is deducted from salary. Cashless treatment is available at network hospitals, and claims are handled by the insurer's third-party administrator (TPA). Maternity cover up to 75,000 rupees is included. Pre-existing diseases are covered from day 1. Dependants must be added within 30 days of joining or within 30 days of marriage or childbirth.
+
+2.1 Making a Claim
+
+For planned hospitalisation, request cashless approval through the TPA app at least 48 hours in advance. For emergencies, inform the TPA within 24 hours of admission. Reimbursement claims must be submitted within 30 days of discharge with original bills.
+
+3. Term Life Insurance
+
+Acme provides life cover of 3 times annual CTC, fully paid by the company.
+
+4. Personal Accident Insurance
+
+Acme provides accident cover of 25,00,000 rupees for accidental death or permanent disability.
+
+5. Wellness
+
+All employees and their spouses get a free annual health check-up. The Employee Assistance Program (EAP) offers free and confidential counselling, up to 6 sessions per year, for employees and their families, booked at eap.acme.example. Gym or fitness app costs are reimbursed up to 12,000 rupees per year. Details are in the Employee Wellness and EAP Policy.
+
+6. Learning and Development
+
+Each employee has an annual learning budget of 40,000 rupees for courses, certifications and books, with manager approval. Certifications costing more than 1,00,000 rupees require a 12-month service bond. See the Learning and Development Policy.
+
+7. Employee Referral Bonus
+
+Refer candidates through the HR Portal under Referrals. The bonus is 50,000 rupees for L1 to L3 hires and 1,00,000 rupees for L4 and above, paid after the new hire completes 90 days. See the Employee Referral Policy.
+
+8. Other Benefits
+
+Free lunch and snacks are provided in the office on office days. A meal card of 2,200 rupees per month can be chosen as part of the salary structure for tax saving. Acme sponsors an annual company offsite. Employees can also join the Employee Stock Option Plan if eligible, as described in that plan document.
+
+9. Benefits on Exit
+
+Group health insurance continues until the last working day. Employees can convert the group cover to an individual policy with the same insurer within 30 days of exit, at their own cost.
+
+10. Contact
+
+For benefit questions, contact benefits@acme.example.

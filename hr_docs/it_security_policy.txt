@@ -1,0 +1,49 @@
+ACME TECHNOLOGIES IT AND SECURITY POLICY
+
+Document number: IT-POL-001
+Version: 4.1
+Effective date: 1 January 2026
+Policy owner: Information Security (security@acme.example)
+Applies to: All employees, interns and contractors with access to Acme systems.
+
+1. IT Helpdesk
+
+Raise IT issues on the IT Service Desk (itdesk.acme.example) or email it-helpdesk@acme.example. Helpdesk hours are 9:00 AM to 8:00 PM IST, Monday to Friday. For urgent issues, such as a laptop not booting or a locked account, call the helpdesk extension 4357.
+
+1.1 Ticket Priorities
+
+P1, Critical: for example an account locked or a laptop dead before a client call. First response within 30 minutes and resolution within 4 hours.
+P2, High: for example VPN not working or email not syncing. First response within 2 hours and resolution within 1 working day.
+P3, Normal: for example a software install request or a new monitor. First response within 1 working day and resolution within 3 working days.
+
+2. Laptops and Devices
+
+Every employee gets a company laptop on joining. Engineers get a MacBook Pro or a Dell Precision; other roles get a Dell Latitude. Laptops are refreshed every 3 years. Lost or stolen laptops must be reported to IT within 24 hours, and a copy of the police FIR must be submitted. Personal devices may be used only as described in the BYOD and Mobile Device Policy.
+
+3. Passwords and Access
+
+Passwords must be at least 12 characters long and include upper case, lower case, a number and a symbol. Passwords expire every 90 days. Multi-factor authentication (MFA) is mandatory for email, VPN and the HR Portal. Never share your password, OTP or MFA codes with anyone, including IT staff. IT will never ask for your password. Access to systems is granted on the principle of least privilege and reviewed every quarter by managers.
+
+4. Software
+
+Only software from the Acme Software Center may be installed. Requests for new software go through a P3 ticket and need manager approval. Pirated or unlicensed software is strictly prohibited.
+
+5. Use of AI Tools
+
+Only approved AI tools, meaning the Acme internal assistant and the company's licensed AI tools, may be used for work. Do not paste customer data, source code, salary data or any confidential information into public AI tools.
+
+6. Data Classification
+
+Public data can be shared externally, for example marketing content. Internal data is for all Acme staff, for example policies and the holiday calendar. Confidential data is restricted to specific teams, for example salary data, customer contracts and employee personal data. Confidential data must not be emailed outside Acme or stored on personal devices.
+
+7. Phishing and Incidents
+
+Report suspicious emails using the Report Phish button in Outlook. Report any security incident, such as malware, a data leak or a lost device, to security@acme.example immediately. Quarterly phishing simulations are run, and employees who fail two in a row must repeat the Information Security course.
+
+8. Access on Exit
+
+All system access is revoked on the employee's last working day at 6:00 PM. The laptop and ID card must be returned to IT before the full and final settlement.
+
+9. Related Policies
+
+See also the Acceptable Use Policy, the BYOD and Mobile Device Policy, and the Employee Data Privacy Policy.

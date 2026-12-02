@@ -1,0 +1,47 @@
+ACME TECHNOLOGIES HEALTH, SAFETY AND EMERGENCY POLICY
+
+Document number: FAC-POL-001
+Version: 2.0
+Effective date: 1 January 2026
+Policy owner: Facilities and Workplace Safety (safety@acme.example)
+Applies to: All employees, interns, contractors and visitors at Acme premises.
+
+1. Commitment
+
+Acme provides a safe and healthy workplace and complies with the fire safety, building and labour laws of each state where it has offices.
+
+2. Responsibilities
+
+Facilities is responsible for maintaining safe premises and running drills. Managers are responsible for making sure their teams follow safety rules. Every employee is responsible for working safely and reporting hazards.
+
+3. Fire Safety
+
+Each floor has trained fire wardens, whose names are displayed near the lifts. Fire drills are held every 6 months in each office. Employees must take part in drills. In case of fire, use the stairs, not the lifts, and go to the assembly point shown on the floor map. Do not go back into the building until the fire warden says it is safe.
+
+4. First Aid
+
+First aid kits are kept at reception and in each pantry. Each floor has at least two trained first aiders. An ambulance is on call through the building security. An automated external defibrillator (AED) is available at each reception.
+
+5. Medical Emergencies
+
+In a medical emergency, call the building security on extension 1000 or the emergency number 112, and inform a first aider. Acme has tie-ups with nearby hospitals for emergency care, and the group health insurance covers cashless treatment.
+
+6. Reporting Incidents
+
+Any injury at work, near miss or unsafe condition must be reported to safety@acme.example within 24 hours. Facilities investigates and takes corrective action. Work-related injuries while working from home during working hours must be reported to HR within 48 hours.
+
+7. Ergonomics
+
+Acme provides adjustable chairs and monitor arms in the office. Employees can request an ergonomic assessment through Facilities.
+
+8. Safety at Night
+
+Employees leaving the office after 9:30 PM can book a company cab. Women employees leaving after 8:00 PM are escorted to the cab by security on request.
+
+9. Natural Disasters and Closures
+
+In case of floods, heavy rain or other emergencies, Facilities announces office closures on Slack and by SMS. Employees should work from home on such days if possible.
+
+10. Smoking
+
+Smoking and vaping are allowed only in designated areas outside the building.

@@ -1,0 +1,39 @@
+ACME TECHNOLOGIES MOBILE PHONE AND INTERNET REIMBURSEMENT POLICY
+
+Document number: FIN-POL-005
+Version: 1.3
+Effective date: 1 April 2026
+Policy owner: Finance (finance@acme.example)
+Applies to: All full-time employees.
+
+1. Purpose
+
+This policy covers reimbursement of personal mobile phone and home internet costs used for work.
+
+2. Home Internet
+
+Hybrid and remote employees can claim up to 1,000 rupees per month for home broadband. The bill must be in the employee's name or a family member's name at the same address. Claims are made quarterly on the Expense Portal under Communication, with the bills for the quarter.
+
+3. Mobile Phone
+
+Monthly mobile reimbursement depends on the role and level.
+L1 to L3 in non-customer-facing roles can claim up to 500 rupees per month.
+L4 and L5, and all customer-facing roles such as Sales and support at any level, can claim up to 1,500 rupees per month.
+L6 and above can claim up to 3,000 rupees per month.
+Employees who have a company phone and SIM cannot claim mobile reimbursement.
+
+4. International Roaming
+
+International roaming packs for business travel are reimbursed at actuals if approved in advance with the travel request. Without prior approval, roaming charges are reimbursed only up to 2,000 rupees per trip.
+
+5. Handset
+
+Acme does not pay for personal mobile handsets, except for employees whose role requires a company phone, who are issued one under the BYOD and Mobile Device Policy.
+
+6. Data Cards and Hotspots
+
+Employees whose home internet fails can claim a mobile data top-up of up to 500 rupees per month instead of broadband for that month.
+
+7. Claims
+
+Claims must be submitted within 90 days of the bill date. Unclaimed amounts lapse and cannot be carried forward. Reimbursements are paid with the next salary and are tax-exempt as communication allowance up to the actual bill amount.

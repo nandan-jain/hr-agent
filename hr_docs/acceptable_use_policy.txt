@@ -1,0 +1,39 @@
+ACME TECHNOLOGIES ACCEPTABLE USE POLICY FOR IT RESOURCES
+
+Document number: IT-POL-002
+Version: 2.2
+Effective date: 1 January 2026
+Policy owner: Information Security (security@acme.example)
+Applies to: All users of Acme laptops, networks, email, Slack, cloud accounts and other IT resources.
+
+1. Purpose
+
+This policy defines how Acme IT resources may and may not be used, to protect the company, its customers and its employees.
+
+2. Business Use
+
+Acme IT resources are provided for business use. Limited personal use, such as reading news, personal email or online banking during breaks, is allowed if it does not affect work, does not use large amounts of bandwidth, and does not break any rule in this policy.
+
+3. Prohibited Use
+
+Users must not access, store or share pornographic, violent, hateful or illegal content; download pirated software, films or music; use torrent or peer-to-peer file sharing; mine cryptocurrency; run personal businesses; bypass security controls such as the VPN, endpoint protection or web filtering; share their accounts; or connect unapproved devices such as personal USB drives to the network.
+
+4. Email and Messaging
+
+Company email and Slack must be used professionally. Auto-forwarding company email to personal email accounts is blocked and not allowed. Large files must be shared through the company's approved cloud storage, not personal file-sharing services.
+
+5. Cloud and Code
+
+Source code must be stored only in Acme's approved code repositories. Copying Acme code to personal repositories or personal cloud storage is prohibited. Production customer data must never be used in development or test environments without masking.
+
+6. Monitoring
+
+Acme may monitor use of its IT resources, including email, web traffic and device activity, for security and compliance purposes, as allowed by law. Employees should not expect privacy in their use of company systems. Monitoring of individual content is done only during a formal investigation approved by HR and Legal.
+
+7. Software Licences
+
+Users must comply with software licence terms. Requests for new software go through the IT Service Desk.
+
+8. Violations
+
+Violations may lead to removal of access and action under the Disciplinary Action Policy. Illegal activity may be reported to the authorities.
