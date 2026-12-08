@@ -5,6 +5,7 @@ from sqlalchemy import (
     BigInteger,
     Boolean,
     Column,
+    Date,
     DateTime,
     ForeignKey,
     String,
@@ -128,3 +129,49 @@ class ChatMessage(UUIDModel):
     # Assistant answers: [{document_id, title, passages: [{start, text}]}]
     sources = mapped_column(JSON, nullable=True)
     created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class LeaveRequest(UUIDModel):
+    __tablename__ = "leave_requests"
+
+    user_id = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    leave_type = mapped_column(String(32), nullable=False)
+    start_date = mapped_column(Date, nullable=False)
+    end_date = mapped_column(Date, nullable=False)
+    reason = mapped_column(Text, nullable=True)
+    # pending, approved, rejected or cancelled
+    status = mapped_column(String(16), nullable=False, default="pending", server_default="pending")
+    created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+    user = relationship("User", lazy="joined")
+
+    @property
+    def days(self) -> int:
+        return (self.end_date - self.start_date).days + 1
+
+
+class Ticket(UUIDModel):
+    __tablename__ = "tickets"
+
+    title = mapped_column(String(255), nullable=False)
+    description = mapped_column(Text, nullable=False)
+    created_by = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    assigned_to = mapped_column(
+        Uuid, ForeignKey("users.id", ondelete="SET NULL"), nullable=True, index=True
+    )
+    # open, in_progress, resolved or cancelled
+    status = mapped_column(String(16), nullable=False, default="open", server_default="open")
+    created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now()
+    )
+
+    creator = relationship("User", foreign_keys=[created_by], lazy="joined")
+    assignee = relationship("User", foreign_keys=[assigned_to], lazy="joined")

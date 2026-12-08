@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.db import get_db
-from app.routers import auth, chats, documents, roles, users
+from app.routers import auth, chats, documents, leaves, roles, tickets, users
 from app.utils.rag import llm_configured
 
 
@@ -37,6 +37,8 @@ v1.include_router(users.router)
 v1.include_router(roles.router)
 v1.include_router(documents.router)
 v1.include_router(chats.router)
+v1.include_router(leaves.router)
+v1.include_router(tickets.router)
 app.include_router(v1)
 
 

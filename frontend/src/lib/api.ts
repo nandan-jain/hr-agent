@@ -58,6 +58,35 @@ export type ChatEvent =
   | { event: "sources"; data: ChatSource[] }
   | { event: "error"; data: { detail: string } };
 
+export type UserRef = { id: string; full_name: string };
+export type LeaveType = "casual" | "sick" | "earned" | "unpaid";
+export type LeaveStatus = "pending" | "approved" | "rejected" | "cancelled";
+export type Leave = {
+  id: string;
+  user: UserRef;
+  leave_type: LeaveType;
+  status: LeaveStatus;
+  start_date: string;
+  end_date: string;
+  days: number;
+  reason: string | null;
+  created_at: string;
+};
+export type LeaveBalance = { leave_type: LeaveType; allowance: number; used: number; remaining: number };
+export type LeaveInput = { leave_type: LeaveType; start_date: string; end_date: string; reason: string };
+
+export type TicketStatus = "open" | "in_progress" | "resolved" | "cancelled";
+export type Ticket = {
+  id: string;
+  status: TicketStatus;
+  title: string;
+  description: string;
+  creator: UserRef;
+  assignee: UserRef | null;
+  created_at: string;
+  updated_at: string;
+};
+
 export type Page<T> = { items: T[]; total: number; page: number; size: number };
 
 export class ApiError extends Error {
@@ -159,6 +188,26 @@ export const api = {
   deleteChat: (id: string) => json<void>(`/chats/${id}`, { method: "DELETE" }),
   deleteDoc: (id: string) => json<void>(`/documents/${id}`, { method: "DELETE" }),
   getDocText: (id: string) => json<DocumentText>(`/documents/${id}/text`),
+  listLeaves: () => json<Leave[]>("/leaves"),
+  applyLeave: (body: LeaveInput) =>
+    json<Leave>("/leaves", { method: "POST", body: JSON.stringify(body) }),
+
+  leaveBalances: () => json<LeaveBalance[]>("/leaves/balances"),
+  listLeaveRequests: (status = "") =>
+    json<Leave[]>(`/leaves/requests?${new URLSearchParams(status ? { status } : {})}`),
+  cancelLeave: (id: string) => json<Leave>(`/leaves/${id}/cancel`, { method: "POST" }),
+  reviewLeave: (id: string, status: "approved" | "rejected") =>
+    json<Leave>(`/leaves/${id}/status`, { method: "PUT", body: JSON.stringify({ status }) }),
+
+  listTickets: () => json<Ticket[]>("/tickets"),
+  createTicket: (body: { title: string; description: string }) =>
+    json<Ticket>("/tickets", { method: "POST", body: JSON.stringify(body) }),
+  listAssignees: () => json<UserRef[]>("/tickets/assignees"),
+  assignTicket: (id: string, assignee_id: string) =>
+    json<Ticket>(`/tickets/${id}/assignee`, { method: "PUT", body: JSON.stringify({ assignee_id }) }),
+  updateTicketStatus: (id: string, status: "in_progress" | "resolved") =>
+    json<Ticket>(`/tickets/${id}/status`, { method: "PUT", body: JSON.stringify({ status }) }),
+  cancelTicket: (id: string) => json<Ticket>(`/tickets/${id}/cancel`, { method: "POST" }),
   downloadDoc: async (doc: Doc) => {
     const res = await request(`/documents/${doc.id}/download`);
     const url = URL.createObjectURL(await res.blob());

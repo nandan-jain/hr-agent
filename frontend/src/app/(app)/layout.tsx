@@ -22,6 +22,9 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
   const links = [
     { href: "/chat", label: "Chat" },
     { href: "/documents", label: "Documents" },
+    ...(can("leaves:apply") ? [{ href: "/leaves", label: "Leaves" }] : []),
+    ...(can("leaves:manage") ? [{ href: "/leave-requests", label: "Leave requests" }] : []),
+    { href: "/tickets", label: "IT Tickets" },
     ...(can("users:manage") ? [{ href: "/users", label: "Users" }] : []),
     ...(can("roles:manage") ? [{ href: "/roles", label: "Roles" }] : []),
   ];

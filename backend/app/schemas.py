@@ -1,5 +1,6 @@
-from datetime import datetime
-from typing import Annotated
+from datetime import date, datetime
+from enum import StrEnum
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
 from pydantic import (
@@ -11,7 +12,10 @@ from pydantic import (
     Field,
     StringConstraints,
     field_validator,
+    model_validator,
 )
+
+from app.utils.leaves import leave_year
 
 
 # --- Reusable field types ---
@@ -227,3 +231,96 @@ class ChatMessageRead(ORMModel):
 
 class ChatDetail(ChatRead):
     messages: list[ChatMessageRead]
+
+
+# --- Leaves ---
+class LeaveType(StrEnum):
+    casual = "casual"
+    sick = "sick"
+    earned = "earned"
+    unpaid = "unpaid"
+
+
+class LeaveStatus(StrEnum):
+    pending = "pending"
+    approved = "approved"
+    rejected = "rejected"
+    cancelled = "cancelled"
+
+
+class LeaveCreate(BaseModel):
+    leave_type: LeaveType
+    start_date: date
+    end_date: date
+    reason: Annotated[
+        Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] | None,
+        BeforeValidator(_blank_to_none),
+    ] = None
+
+    @model_validator(mode="after")
+    def check_dates(self) -> Self:
+        if self.end_date < self.start_date:
+            raise ValueError("end_date can't be before start_date")
+        if leave_year(self.start_date) != leave_year(self.end_date):
+            raise ValueError("Leave can't span two leave years (April to March); split it")
+        return self
+
+
+class LeaveListParams(QueryModel):
+    status: LeaveStatus | None = None
+
+
+class LeaveReview(BaseModel):
+    status: Literal[LeaveStatus.approved, LeaveStatus.rejected]
+
+
+class LeaveRead(ORMModel):
+    id: UUID
+    user: UploaderRead
+    leave_type: LeaveType
+    status: LeaveStatus
+    start_date: date
+    end_date: date
+    days: int
+    reason: str | None
+    created_at: datetime
+
+
+class LeaveBalance(BaseModel):
+    leave_type: LeaveType
+    allowance: int
+    used: int = Field(description="Days approved or pending in the current leave year")
+    remaining: int
+
+
+# --- IT tickets ---
+class TicketStatus(StrEnum):
+    open = "open"
+    in_progress = "in_progress"
+    resolved = "resolved"
+    cancelled = "cancelled"
+
+
+class TicketStatusUpdate(BaseModel):
+    status: Literal[TicketStatus.in_progress, TicketStatus.resolved]
+
+class TicketCreate(BaseModel):
+    title: Name
+    description: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=4000)
+    ]
+
+
+class TicketAssign(BaseModel):
+    assignee_id: UUID
+
+
+class TicketRead(ORMModel):
+    id: UUID
+    title: str
+    description: str
+    status: TicketStatus
+    creator: UploaderRead
+    assignee: UploaderRead | None
+    created_at: datetime
+    updated_at: datetime
