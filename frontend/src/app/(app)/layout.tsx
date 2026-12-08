@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useConfirm } from "@/components/confirm";
 import { Footer, Logo } from "@/components/brand";
 import { Badge, Button } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
@@ -63,6 +64,7 @@ const ICONS = {
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, loading, can, logout } = useAuth();
+  const confirm = useConfirm();
   const router = useRouter();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -147,7 +149,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <Badge tone={user.role === "admin" ? "indigo" : "neutral"}>{user.role}</Badge>
           </div>
         </div>
-        <Button variant="ghost" className="mt-1 w-full justify-start" onClick={logout}>
+        <Button
+          variant="ghost"
+          className="mt-1 w-full justify-start"
+          onClick={async () => {
+            if (await confirm({ title: "Sign out?", confirmLabel: "Sign out", danger: false })) logout();
+          }}
+        >
           Sign out
         </Button>
       </div>

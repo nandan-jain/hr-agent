@@ -2,12 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { useConfirm } from "@/components/confirm";
 import { Badge, Button, ErrorText, Field, inputClass, Modal, Pager } from "@/components/ui";
 import { api, formatDate, type Page, type Role, type RoleInfo, type User } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 
 export default function UsersPage() {
   const { user: me, can } = useAuth();
+  const confirm = useConfirm();
   const isAdmin = can("users:manage");
   const router = useRouter();
   const [data, setData] = useState<Page<User> | null>(null);
@@ -37,7 +39,8 @@ export default function UsersPage() {
   }, [load, isAdmin]);
 
   async function remove(u: User) {
-    if (!confirm(`Delete ${u.email}? This can't be undone.`)) return;
+    if (!(await confirm({ title: "Delete user?", message: `${u.email} will be deleted. This can't be undone.` })))
+      return;
     setError(null);
     try {
       await api.deleteUser(u.id);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useConfirm } from "@/components/confirm";
 import { Badge, Button, ErrorText, Field, inputClass, Modal } from "@/components/ui";
 import { formatDay, LeaveStatusBadge } from "@/components/leaves";
 import { api, type Leave, type LeaveBalance, type LeaveType } from "@/lib/api";
@@ -17,6 +18,7 @@ function canCancel(l: Leave) {
 }
 
 export default function LeavesPage() {
+  const confirm = useConfirm();
   const [leaves, setLeaves] = useState<Leave[] | null>(null);
   const [balances, setBalances] = useState<LeaveBalance[]>([]);
   const [error, setError] = useState<string | null>(null);
@@ -30,7 +32,12 @@ export default function LeavesPage() {
   useEffect(load, [load]);
 
   async function cancel(l: Leave) {
-    if (!confirm(`Cancel your ${l.leave_type} leave from ${formatDay(l.start_date)}?`)) return;
+    const ok = await confirm({
+      title: "Cancel leave?",
+      message: `Your ${l.leave_type} leave from ${formatDay(l.start_date)} will be cancelled.`,
+      confirmLabel: "Cancel leave",
+    });
+    if (!ok) return;
     setError(null);
     try {
       await api.cancelLeave(l.id);

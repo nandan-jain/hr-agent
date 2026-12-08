@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useConfirm } from "@/components/confirm";
 import { DocumentViewer } from "@/components/DocumentViewer";
 import { Badge, Button, ErrorText, Field, inputClass, Modal, Pager } from "@/components/ui";
 import { api, formatBytes, formatDate, type Doc, type Page } from "@/lib/api";
@@ -10,6 +11,7 @@ const ACCEPT = ".md,.txt";
 
 export default function DocumentsPage() {
   const { can } = useAuth();
+  const confirm = useConfirm();
   const canWrite = can("documents:write");
   const [data, setData] = useState<Page<Doc> | null>(null);
   const [q, setQ] = useState("");
@@ -139,9 +141,13 @@ export default function DocumentsPage() {
                         <Button
                           variant="ghost"
                           className="text-red-600"
-                          onClick={() =>
-                            confirm(`Delete "${d.title}"?`) && run(() => api.deleteDoc(d.id))
-                          }
+                          onClick={async () => {
+                            const ok = await confirm({
+                              title: "Delete document?",
+                              message: `"${d.title}" will be removed from the library and from chat answers.`,
+                            });
+                            if (ok) run(() => api.deleteDoc(d.id));
+                          }}
                         >
                           Delete
                         </Button>

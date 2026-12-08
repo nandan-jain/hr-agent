@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useConfirm } from "@/components/confirm";
 import { Badge, Button, ErrorText, Field, inputClass, Modal } from "@/components/ui";
 import { api, formatDate, type Ticket, type UserRef } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -10,6 +11,7 @@ const isClosed = (t: Ticket) => t.status === "resolved" || t.status === "cancell
 
 export default function TicketsPage() {
   const { user: me, can } = useAuth();
+  const confirm = useConfirm();
   const canRaise = can("tickets:raise");
   const canManage = can("tickets:manage");
   const [tickets, setTickets] = useState<Ticket[] | null>(null);
@@ -40,8 +42,13 @@ export default function TicketsPage() {
   const assign = (t: Ticket, assigneeId: string) => run(t, () => api.assignTicket(t.id, assigneeId));
   const setStatus = (t: Ticket, status: "in_progress" | "resolved") =>
     run(t, () => api.updateTicketStatus(t.id, status));
-  const cancel = (t: Ticket) => {
-    if (confirm(`Cancel ticket "${t.title}"?`)) run(t, () => api.cancelTicket(t.id));
+  const cancel = async (t: Ticket) => {
+    const ok = await confirm({
+      title: "Cancel ticket?",
+      message: `"${t.title}" will be cancelled.`,
+      confirmLabel: "Cancel ticket",
+    });
+    if (ok) run(t, () => api.cancelTicket(t.id));
   };
 
   return (

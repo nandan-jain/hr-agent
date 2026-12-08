@@ -2,12 +2,14 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { useConfirm } from "@/components/confirm";
 import { Badge, Button, ErrorText, Field, inputClass, Modal } from "@/components/ui";
 import { api, type Permission, type RoleInfo } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 
 export default function RolesPage() {
   const { can } = useAuth();
+  const confirm = useConfirm();
   const allowed = can("roles:manage");
   const router = useRouter();
   const [roles, setRoles] = useState<RoleInfo[] | null>(null);
@@ -31,7 +33,8 @@ export default function RolesPage() {
   }, [allowed, load]);
 
   async function remove(r: RoleInfo) {
-    if (!confirm(`Delete role "${r.name}"?`)) return;
+    if (!(await confirm({ title: "Delete role?", message: `The "${r.name}" role will be deleted. This can't be undone.` })))
+      return;
     setError(null);
     try {
       await api.deleteRole(r.id);
