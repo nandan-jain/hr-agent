@@ -23,7 +23,7 @@ def create_ticket(body: TicketCreate, user: User = can_raise_tickets):
 
 @router.get("/assignees", response_model=list[UploaderRead])
 def list_assignees(_: User = can_manage_tickets):
-    """Active users a ticket can be assigned to."""
+    """Active IT support users a ticket can be assigned to."""
     return ticket_service.list_assignees()
 
 

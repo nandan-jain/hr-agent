@@ -85,7 +85,7 @@ export default function TicketsPage() {
                       onChange={(e) => assign(t, e.target.value)}
                     >
                       <option value="" disabled>
-                        Unassigned
+                        {assignees.length ? "Unassigned" : "No IT support users"}
                       </option>
                       {assignees.map((u) => (
                         <option key={u.id} value={u.id}>

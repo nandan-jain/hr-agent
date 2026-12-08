@@ -14,6 +14,7 @@ from app.schemas import (
 )
 
 MANAGE = "tickets:manage"
+IT_ROLE = "it_support"  # only users with this role can be assigned tickets
 CLOSED = (TicketStatus.resolved, TicketStatus.cancelled)
 
 
@@ -52,15 +53,17 @@ def create_ticket(body: TicketCreate, user: User) -> TicketRead:
 
 
 def list_assignees() -> list[UploaderRead]:
-    users = User.objects.filter(is_active=True).order_by("full_name")
+    users = User.objects.filter(is_active=True, role__name=IT_ROLE).order_by("full_name")
     return [UploaderRead.model_validate(u) for u in users]
 
 
 def assign_ticket(ticket_id: UUID, body: TicketAssign, user: User) -> TicketRead:
     ticket = _get_ticket_or_404(ticket_id, user)
     _ensure_not_closed(ticket)
-    if not User.objects.filter(id=body.assignee_id, is_active=True).exists():
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unknown or inactive user")
+    if not User.objects.filter(id=body.assignee_id, is_active=True, role__name=IT_ROLE).exists():
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST, "Tickets can only be assigned to active IT support users"
+        )
     ticket.assigned_to = body.assignee_id
     return TicketRead.model_validate(ticket.save())
 
