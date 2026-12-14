@@ -2,11 +2,9 @@ from uuid import UUID
 
 from fastapi import HTTPException, status
 
+from app.constants import ADMIN_ROLE
 from app.models import Permission, Role, User
 from app.schemas import PermissionRead, RoleCreate, RoleRead, RoleUpdate
-
-ADMIN_ROLE = "admin"
-
 
 def _to_read(role: Role) -> RoleRead:
     return RoleRead(

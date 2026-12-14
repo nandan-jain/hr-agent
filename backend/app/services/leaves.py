@@ -3,6 +3,7 @@ from uuid import UUID
 
 from fastapi import HTTPException, status
 
+from app.constants import ACTIVE_LEAVE, ALLOWANCES
 from app.models import LeaveRequest, User
 from app.schemas import (
     LeaveBalance,
@@ -13,10 +14,8 @@ from app.schemas import (
     LeaveStatus,
     LeaveType,
 )
-from app.utils.leaves import ALLOWANCES, leave_year, leave_year_range
+from app.utils.leaves import leave_year, leave_year_range
 
-# Leaves that hold dates and count against the balance
-ACTIVE = [LeaveStatus.pending, LeaveStatus.approved]
 
 
 def _get_leave_or_404(leave_id: UUID, **filters) -> LeaveRequest:
@@ -29,7 +28,7 @@ def _get_leave_or_404(leave_id: UUID, **filters) -> LeaveRequest:
 def _used_days(user_id: UUID, year: int) -> dict[str, int]:
     start, end = leave_year_range(year)
     leaves = LeaveRequest.objects.filter(
-        user_id=user_id, status__in=ACTIVE, start_date__gte=start, start_date__lte=end
+        user_id=user_id, status__in=ACTIVE_LEAVE, start_date__gte=start, start_date__lte=end
     )
     used = dict.fromkeys(ALLOWANCES, 0)
     for lv in leaves:
@@ -67,7 +66,7 @@ def get_balances(user: User) -> list[LeaveBalance]:
 def apply_leave(body: LeaveCreate, user: User) -> LeaveRead:
     overlapping = LeaveRequest.objects.filter(
         user_id=user.id,
-        status__in=ACTIVE,
+        status__in=ACTIVE_LEAVE,
         start_date__lte=body.end_date,
         end_date__gte=body.start_date,
     )

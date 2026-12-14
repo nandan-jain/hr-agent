@@ -5,6 +5,7 @@ from functools import lru_cache
 from langchain.agents import create_agent
 from langchain.agents.middleware import ModelCallLimitMiddleware, ToolCallLimitMiddleware
 
+from app.constants import MODEL_CALL_LIMIT, TOOL_CALL_LIMIT
 from app.tools import TOOLS, ToolContext
 from app.utils import rag
 
@@ -16,8 +17,7 @@ def chat_agent():
         TOOLS,
         context_schema=ToolContext,
         middleware=[
-            # after 3 tool calls further ones are refused, so the model answers with what it has
-            ToolCallLimitMiddleware(run_limit=3),
-            ModelCallLimitMiddleware(run_limit=5),  # hard stop
+            ToolCallLimitMiddleware(run_limit=TOOL_CALL_LIMIT),
+            ModelCallLimitMiddleware(run_limit=MODEL_CALL_LIMIT),
         ],
     )

@@ -5,9 +5,9 @@ from pathlib import Path
 from fastapi import HTTPException, UploadFile, status
 
 from app.config import settings
+from app.constants import UPLOAD_READ_SIZE
 
 UPLOAD_DIR = Path(settings.upload_dir)
-CHUNK = 1024 * 1024
 
 
 def save_upload(file: UploadFile) -> tuple[str, str, int]:
@@ -24,7 +24,7 @@ def save_upload(file: UploadFile) -> tuple[str, str, int]:
     limit = settings.max_upload_mb * 1024 * 1024
     size = 0
     with dest.open("wb") as out:
-        while chunk := file.file.read(CHUNK):
+        while chunk := file.file.read(UPLOAD_READ_SIZE):
             size += len(chunk)
             if size > limit:
                 out.close()

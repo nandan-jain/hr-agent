@@ -5,6 +5,7 @@ from uuid import UUID
 
 from fastapi import HTTPException, status
 
+from app.constants import CHAT_TITLE_LENGTH, HISTORY_LIMIT, NEW_CHAT_TITLE
 from app.models import Chat, ChatMessage, User
 from app.orm import session_scope
 from app.schemas import ChatDetail, ChatMessageRead, ChatRead, ChatRequest
@@ -13,8 +14,6 @@ from app.utils import agent, rag
 
 log = logging.getLogger(__name__)
 
-NEW_CHAT_TITLE = "New chat"
-HISTORY_LIMIT = 20  # earlier messages sent to the LLM so a resumed chat keeps its context
 
 
 def _get_chat_or_404(chat_id: UUID, user: User) -> Chat:
@@ -58,7 +57,7 @@ def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[
 
     ChatMessage.objects.create(chat_id=chat.id, role="user", content=body.message)
     if chat.title == NEW_CHAT_TITLE:
-        chat.title = body.message[:80]
+        chat.title = body.message[:CHAT_TITLE_LENGTH]
     chat.updated_at = datetime.now(UTC)
     chat.save()
     return _answer(chat.id, user.role.name, history, body.message)

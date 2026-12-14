@@ -1,14 +1,15 @@
 from langchain.tools import ToolRuntime, tool
 from pydantic import BaseModel, Field
 
+from app.constants import SEARCH_QUERY_MAX_LENGTH, SEARCH_QUERY_MIN_LENGTH
 from app.tools.context import ToolContext
 from app.utils import rag
 
 
 class SearchPolicies(BaseModel):
     query: str = Field(
-        min_length=2,
-        max_length=300,
+        min_length=SEARCH_QUERY_MIN_LENGTH,
+        max_length=SEARCH_QUERY_MAX_LENGTH,
         description="A complete, standalone search query, e.g. 'sick leave entitlement per year'. "
         "Resolve follow-ups using the conversation (not just 'and for sick leave?').",
     )
