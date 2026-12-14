@@ -8,7 +8,8 @@ from fastapi import HTTPException, status
 from app.models import Chat, ChatMessage, User
 from app.orm import session_scope
 from app.schemas import ChatDetail, ChatMessageRead, ChatRead, ChatRequest
-from app.utils import rag
+from app.tools import ToolContext
+from app.utils import agent, rag
 
 log = logging.getLogger(__name__)
 
@@ -68,25 +69,30 @@ async def _answer(
 ) -> AsyncIterator[str]:
     """Server-Sent Events: `token` events, then one `sources` event; or an `error` event.
 
-    The model cites excerpt lines with [c0.s1] tags; they are stripped from the streamed
-    text and turned into the `sources` (the cited passages) once the answer is complete.
+    The agent may call tools (e.g. search the policies) before it answers. It cites excerpt
+    lines with [c0.s1] tags; they are stripped from the streamed text and turned into the
+    `sources` (the cited passages) once the answer is complete.
     """
     reply, raw, sources = "", "", None
     try:
-        chunks = await rag.retrieve(question, role)
-        context, id_map = rag.build_context_for(chunks)
-        messages = rag.build_messages(question, history, context)
+        ctx = ToolContext(role=role)
         stripper = rag.CitationStripper()
-        async for chunk in rag.chat_model().astream(messages):
-            if chunk.text:
-                raw += chunk.text
-                if text := stripper.feed(chunk.text):
-                    reply += text
-                    yield rag.sse("token", {"text": text})
+        stream = agent.chat_agent().astream(
+            {"messages": rag.build_messages(question, history)},
+            context=ctx,
+            stream_mode="messages",
+        )
+        async for chunk, meta in stream:
+            if meta["langgraph_node"] != "model" or not chunk.text:
+                continue  # only the model's own text goes to the user
+            raw += chunk.text
+            if text := stripper.feed(chunk.text):
+                reply += text
+                yield rag.sse("token", {"text": text})
         if text := stripper.flush():
             reply += text
             yield rag.sse("token", {"text": text})
-        sources = rag.sources(raw, id_map, chunks)
+        sources = rag.sources(raw, ctx.id_map, ctx.chunks)
         yield rag.sse("sources", sources)
     except Exception:
         log.exception("Chat stream failed")

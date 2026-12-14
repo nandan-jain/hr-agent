@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import date
 from functools import lru_cache
 from uuid import UUID
 
@@ -22,15 +23,18 @@ ROLES_KEY = "metadata.roles"
 SYSTEM_PROMPT = """You are a friendly HR person replying to an employee's message in a chat.
 Write like you're texting a colleague: warm, natural, short (usually 2-4 sentences), in plain text.
 No markdown at all: no headings, bold, bullet lists or tables.
-Answer only from the policy excerpts below. If they don't contain the answer, say so casually and \
-suggest they reach out to HR directly.
+
+For any question about policies, benefits, leave, conduct, IT or other workplace topics, first \
+call search_policies, then answer only from the excerpts it returns; never from your own \
+knowledge. You may search again with a different query if the first results don't cover it. If \
+the excerpts don't contain the answer, say so casually and suggest they reach out to HR directly. \
+Greetings and small talk need no search.
 
 Every excerpt line starts with a tag like [c0.s1]. Right after each fact you use, add the tag of \
 the line it comes from, e.g. "You get 18 days of earned leave a year [c1.s0]." Cite only lines \
 that support what you say. The tags are removed before the employee sees your message.
 
-Policy excerpts:
-{context}"""
+Today is {today}."""
 
 
 # --- Embeddings ---
@@ -140,15 +144,14 @@ def chat_model() -> ChatOpenAI:
     )
 
 
-def build_context_for(chunks: list[LCDocument]) -> tuple[str, dict[str, dict]]:
-    """Excerpts for the prompt, every line tagged [c{chunk}.s{unit}], and the tag map."""
-    return build_context([c.metadata for c in chunks])
+def build_context_for(chunks: list[LCDocument], start: int = 0) -> tuple[str, dict[str, dict]]:
+    """Excerpts for the model, every line tagged [c{chunk}.s{unit}], and the tag map."""
+    return build_context([c.metadata for c in chunks], start)
 
 
-def build_messages(
-    question: str, history: list[tuple[str, str]], context: str
-) -> list[BaseMessage]:
-    messages: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT.format(context=context))]
+def build_messages(question: str, history: list[tuple[str, str]]) -> list[BaseMessage]:
+    today = date.today().strftime("%A, %d %B %Y")
+    messages: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT.format(today=today))]
     for role, content in history:
         messages.append(HumanMessage(content) if role == "user" else AIMessage(content))
     messages.append(HumanMessage(question))

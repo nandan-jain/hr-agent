@@ -862,11 +862,16 @@ def chunk_document(
 
 
 # --- Citations ---
-def build_context(chunks: list[dict[str, Any]]) -> tuple[str, dict[str, dict[str, Any]]]:
-    """Prompt text with every unit tagged [c{chunk}.s{unit}], and the map of those ids."""
+def build_context(
+    chunks: list[dict[str, Any]], start: int = 0
+) -> tuple[str, dict[str, dict[str, Any]]]:
+    """Prompt text with every unit tagged [c{chunk}.s{unit}], and the map of those ids.
+
+    Chunk numbers begin at `start`, so several contexts in one answer get distinct tags.
+    """
     lines: list[str] = []
     id_map: dict[str, dict[str, Any]] = {}
-    for ci, chunk in enumerate(chunks):
+    for ci, chunk in enumerate(chunks, start):
         lines.append(f"[c{ci}] {chunk['breadcrumb']}")
         for si, unit in enumerate(chunk["units"]):
             uid = f"c{ci}.s{si}"
