@@ -23,10 +23,10 @@ class Settings(BaseSettings):
     max_upload_mb: int = 20
     allowed_extensions: list[str] = [".md", ".txt"]
 
-    # RAG - chat LLM via OpenRouter
-    openrouter_api_key: str = ""
-    openrouter_model: str = "openrouter/free"
-    openrouter_base_url: str = "https://openrouter.ai/api/v1"
+    # RAG - chat LLM: any OpenAI-compatible API (OpenRouter, Ollama, ...), set in .env
+    llm_base_url: str = ""
+    llm_model: str = ""
+    llm_api_key: str = ""
     chat_max_tokens: int = 4096
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_cache_dir: str | None = None

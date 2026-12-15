@@ -1,0 +1,132 @@
+# Local development: same as docker-compose.yml, except the backend runs your local code
+# (mounted below) with `fastapi dev`, which reloads on every change. Rebuild only when
+# dependencies change (pyproject.toml / uv.lock).
+#   docker compose -f docker-compose.dev.yml up -d --build
+name: rag
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-rag}
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      CORS_ORIGINS: '["http://localhost:3000"]'
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+      UPLOAD_DIR: /app/uploads
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      EMBEDDING_CACHE_DIR: /app/models
+    command: sh -c "alembic upgrade head && fastapi dev app/main.py --host 0.0.0.0 --port 8000"
+    volumes:
+      - ./backend/app:/app/app:ro
+      - ./backend/alembic:/app/alembic:ro
+      - ./hr_docs:/app/hr_docs:ro
+      - uploads:/app/uploads
+      - models:/app/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      ollama-pull:  # only when the ollama profile is on
+        condition: service_completed_successfully
+        required: false
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:19-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-rag}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "60", "1", "--loglevel", "warning"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.2-unprivileged
+    ports:
+      - "6333:6333" # REST + dashboard at /dashboard
+      - "6334:6334" # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  # Local LLM, only started with COMPOSE_PROFILES=ollama (see .env.example). CPU only.
+  ollama:
+    image: alpine/ollama:0.40.22
+    profiles: [ollama]
+    attach: false  # very noisy; see its logs with: docker compose -f docker-compose.dev.yml logs ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 60s  # during startup, check every 2s so ollama-pull starts quickly
+      start_interval: 2s
+    restart: unless-stopped
+
+  # Downloads LLM_MODEL into the ollama volume (only the first time takes long), then exits
+  ollama-pull:
+    image: alpine/ollama:0.40.22
+    profiles: [ollama]
+    attach: false  # download progress; see it with: docker compose -f docker-compose.dev.yml logs ollama-pull
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "${LLM_MODEL:-}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  uploads:
+  models:
+  postgres_data:
+  redis_data:
+  qdrant_data:
+  ollama_data:

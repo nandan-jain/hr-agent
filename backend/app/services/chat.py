@@ -60,11 +60,11 @@ def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[
         chat.title = body.message[:CHAT_TITLE_LENGTH]
     chat.updated_at = datetime.now(UTC)
     chat.save()
-    return _answer(chat.id, user.role.name, history, body.message)
+    return _answer(chat.id, user, history, body.message)
 
 
 async def _answer(
-    chat_id: UUID, role: str, history: list[tuple[str, str]], question: str
+    chat_id: UUID, user: User, history: list[tuple[str, str]], question: str
 ) -> AsyncIterator[str]:
     """Server-Sent Events: `token` events, then one `sources` event; or an `error` event.
 
@@ -74,10 +74,11 @@ async def _answer(
     """
     reply, raw, sources = "", "", None
     try:
-        ctx = ToolContext(role=role)
+        ctx = ToolContext(user=user)
         stripper = rag.CitationStripper()
         stream = agent.chat_agent().astream(
             {"messages": rag.build_messages(question, history)},
+            # LangChain hands this same object to every tool as `runtime.context`
             context=ctx,
             stream_mode="messages",
         )

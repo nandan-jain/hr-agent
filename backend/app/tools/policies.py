@@ -20,7 +20,7 @@ async def search_policies(query: str, runtime: ToolRuntime[ToolContext]) -> str:
     """Search the company's HR policy documents. Use it for any question about policies,
     benefits, leave rules, conduct, IT or other workplace topics before answering."""
     ctx = runtime.context
-    chunks = await rag.retrieve(query, ctx.role)
+    chunks = await rag.retrieve(query, ctx.user.role.name)
     if not chunks:
         return "No matching policy excerpts found."
     context, id_map = rag.build_context_for(chunks, start=len(ctx.chunks))

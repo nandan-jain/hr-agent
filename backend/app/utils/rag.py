@@ -104,24 +104,25 @@ async def retrieve(question: str, role: str) -> list[LCDocument]:
 
 # --- LLM ---
 def llm_configured() -> bool:
-    return bool(settings.openrouter_api_key)
+    return bool(settings.llm_base_url and settings.llm_model and settings.llm_api_key)
 
 
 def require_llm() -> None:
-    """Dependency: reject chat requests before they reach the service when no API key is set."""
+    """Dependency: reject chat requests before they reach the service when no LLM is set."""
     if not llm_configured():
         raise HTTPException(
-            status.HTTP_503_SERVICE_UNAVAILABLE, "Chat is not configured (OPENROUTER_API_KEY)"
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Chat is not configured (LLM_BASE_URL, LLM_MODEL, LLM_API_KEY)",
         )
 
 
 @lru_cache
 def chat_model() -> ChatOpenAI:
-    # OpenRouter speaks the OpenAI API, so LangChain's OpenAI client works with its base URL
+    # OpenRouter and Ollama both speak the OpenAI API, so one client works with either
     return ChatOpenAI(
-        model=settings.openrouter_model,
-        api_key=settings.openrouter_api_key,
-        base_url=settings.openrouter_base_url,
+        model=settings.llm_model,
+        api_key=settings.llm_api_key,
+        base_url=settings.llm_base_url,
         max_tokens=settings.chat_max_tokens,
         streaming=True,
     )

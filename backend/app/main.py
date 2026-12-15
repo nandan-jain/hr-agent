@@ -14,8 +14,8 @@ from app.utils.rag import llm_configured
 async def lifespan(_: FastAPI):
     if not llm_configured():
         logging.getLogger("uvicorn.error").warning(
-            "OPENROUTER_API_KEY is not set: chat will return 503. "
-            "Add it to .env and restart the backend."
+            "LLM_BASE_URL, LLM_MODEL or LLM_API_KEY is not set: chat will return 503. "
+            "Add them to .env and restart the backend."
         )
     yield
 
