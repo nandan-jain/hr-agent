@@ -80,6 +80,7 @@ async def _answer(
             {"messages": rag.build_messages(question, history)},
             # LangChain hands this same object to every tool as `runtime.context`
             context=ctx,
+            config={"metadata": {"chat_id": str(chat_id)}},  # shown in the LLM log
             stream_mode="messages",
         )
         async for chunk, meta in stream:

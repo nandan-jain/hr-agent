@@ -26,3 +26,6 @@ Thumbs.db
 
 # Uploaded files (local dev)
 backend/uploads/
+
+# LLM request/response log
+backend/logs/

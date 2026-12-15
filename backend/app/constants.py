@@ -42,6 +42,10 @@ CLOSED_TICKET = (TicketStatus.resolved, TicketStatus.cancelled)
 # --- Files ---
 UPLOAD_READ_SIZE = 1024 * 1024  # bytes read at a time when saving an upload
 
+# --- LLM log ---
+LLM_LOG_MAX_BYTES = 5 * 1024 * 1024  # start a new file at this size
+LLM_LOG_BACKUPS = 3  # older files kept
+
 # --- Prompts ---
 SYSTEM_PROMPT = """You are a friendly HR person replying to an employee's message in a chat.
 Write like you're texting a colleague: warm, natural, short (usually 2-4 sentences), in plain text.

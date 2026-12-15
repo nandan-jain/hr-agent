@@ -18,6 +18,7 @@ from qdrant_client import QdrantClient, models
 from app.config import settings
 from app.constants import ROLES_KEY, SYSTEM_PROMPT
 from app.utils.chunker import build_context, chunk_parsed, get_highlights, parse_document
+from app.utils.llm_log import LLMLogger
 
 
 # --- Embeddings ---
@@ -125,6 +126,7 @@ def chat_model() -> ChatOpenAI:
         base_url=settings.llm_base_url,
         max_tokens=settings.chat_max_tokens,
         streaming=True,
+        callbacks=[LLMLogger()] if settings.llm_log_file else None,
     )
 
 
