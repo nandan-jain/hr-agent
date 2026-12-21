@@ -53,7 +53,7 @@ def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[
     """
     chat = _get_chat_or_404(chat_id, user)
     recent = ChatMessage.objects.filter(chat_id=chat.id).order_by("-created_at", "-id")
-    history = [(m.role, m.content) for m in reversed(recent[0:HISTORY_LIMIT].all())]
+    history = [(m.role, m.content, m.tool_calls) for m in reversed(recent[0:HISTORY_LIMIT].all())]
 
     ChatMessage.objects.create(chat_id=chat.id, role="user", content=body.message)
     if chat.title == NEW_CHAT_TITLE:
@@ -64,7 +64,7 @@ def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[
 
 
 async def _answer(
-    chat_id: UUID, user: User, history: list[tuple[str, str]], question: str
+    chat_id: UUID, user: User, history: list[tuple[str, str, list | None]], question: str
 ) -> AsyncIterator[str]:
     """Server-Sent Events: `token` events, then one `sources` event; or an `error` event.
 
@@ -72,7 +72,7 @@ async def _answer(
     lines with [c0.s1] tags; they are stripped from the streamed text and turned into the
     `sources` (the cited passages) once the answer is complete.
     """
-    reply, raw, sources = "", "", None
+    reply, raw, sources, tool_calls = "", "", None, []
     try:
         ctx = ToolContext(user=user)
         stripper = rag.CitationStripper()
@@ -81,9 +81,13 @@ async def _answer(
             # LangChain hands this same object to every tool as `runtime.context`
             context=ctx,
             config={"metadata": {"chat_id": str(chat_id)}},  # shown in the LLM log
-            stream_mode="messages",
+            stream_mode=["messages", "updates"],  # "updates" carry the tool calls and outputs
         )
-        async for chunk, meta in stream:
+        async for mode, data in stream:
+            if mode == "updates":
+                agent.collect_tool_calls(data, tool_calls)
+                continue
+            chunk, meta = data
             if meta["langgraph_node"] != "model" or not chunk.text:
                 continue  # only the model's own text goes to the user
             raw += chunk.text
@@ -102,5 +106,9 @@ async def _answer(
         if reply:  # also keeps a partial answer if the client disconnects
             with session_scope():  # the request's DB session is closed by now
                 ChatMessage.objects.create(
-                    chat_id=chat_id, role="assistant", content=reply, sources=sources
+                    chat_id=chat_id,
+                    role="assistant",
+                    content=reply,
+                    sources=sources,
+                    tool_calls=tool_calls or None,
                 )

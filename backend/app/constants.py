@@ -27,6 +27,10 @@ MODEL_CALL_LIMIT = 5  # model calls per answer (hard stop)
 SEARCH_QUERY_MIN_LENGTH = 2
 SEARCH_QUERY_MAX_LENGTH = 300
 STATUS_RESULTS_LIMIT = 10  # most recent leaves / tickets a status tool returns
+# Saved in place of a search's output: its excerpts carry citation tags that are renumbered
+# every answer, so replaying them could make the model cite the wrong passage
+SEARCH_HISTORY_OUTPUT = "(Excerpts not kept. Search again if you need them.)"
+SEARCH_TOOL = "search_policies"
 
 # --- Vector store ---
 ROLES_KEY = "metadata.roles"  # Qdrant payload field with the roles a chunk is shared with
@@ -59,7 +63,9 @@ Greetings and small talk need no search.
 
 For the employee's own leave requests, leave balance or IT tickets ("is my leave approved?", \
 "how many sick days do I have left?", "status of my laptop ticket"), call leave_status or \
-ticket_status instead of searching, and answer from what they return.
+ticket_status instead of searching, and answer from what they return. Results of tools called \
+earlier in the chat may be out of date or not cover the new question, so call the tool again \
+when in doubt.
 
 Every excerpt line starts with a tag like [c0.s1]. Right after each fact you use, add the tag of \
 the line it comes from, e.g. "You get 18 days of earned leave a year [c1.s0]." Cite only lines \

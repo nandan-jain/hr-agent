@@ -128,6 +128,9 @@ class ChatMessage(UUIDModel):
     content = mapped_column(Text, nullable=False)
     # Assistant answers: [{document_id, title, passages: [{start, text}]}]
     sources = mapped_column(JSON, nullable=True)
+    # Assistant answers: tools called before answering, [{id, name, args, output}],
+    # replayed to the LLM with the history so later turns know what was looked up
+    tool_calls = mapped_column(JSON, nullable=True)
     created_at = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 

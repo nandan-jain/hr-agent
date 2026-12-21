@@ -10,7 +10,13 @@ from fastapi import HTTPException, status
 from fastembed import TextEmbedding
 from langchain_core.documents import Document as LCDocument
 from langchain_core.embeddings import Embeddings
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
+from langchain_core.messages import (
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langchain_openai import ChatOpenAI
 from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient, models
@@ -135,11 +141,33 @@ def build_context_for(chunks: list[LCDocument], start: int = 0) -> tuple[str, di
     return build_context([c.metadata for c in chunks], start)
 
 
-def build_messages(question: str, history: list[tuple[str, str]]) -> list[BaseMessage]:
+def build_messages(
+    question: str, history: list[tuple[str, str, list | None]]
+) -> list[BaseMessage]:
+    """System prompt, earlier turns, then the question.
+
+    An earlier answer that used tools is replayed as the model first saw it: the tool calls,
+    their outputs, then the answer, so later turns know what was looked up and with what.
+    """
     today = date.today().strftime("%A, %d %B %Y")
     messages: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT.format(today=today))]
-    for role, content in history:
-        messages.append(HumanMessage(content) if role == "user" else AIMessage(content))
+    for role, content, tool_calls in history:
+        if role == "user":
+            messages.append(HumanMessage(content))
+            continue
+        if tool_calls:
+            messages.append(
+                AIMessage(
+                    "",
+                    tool_calls=[
+                        {"id": c["id"], "name": c["name"], "args": c["args"]} for c in tool_calls
+                    ],
+                )
+            )
+            messages += [
+                ToolMessage(c["output"], tool_call_id=c["id"], name=c["name"]) for c in tool_calls
+            ]
+        messages.append(AIMessage(content))
     messages.append(HumanMessage(question))
     return messages
 
