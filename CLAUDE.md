@@ -13,6 +13,9 @@
 - Non-DB helpers (file handling, formatting, etc.) go in `backend/app/utils/<area>.py`.
 - Use Pydantic models for all input validation: request bodies, query params (`Annotated[Model, Query()]`) and form data (`Annotated[Model, Form()]`). Put field rules and normalization in the models, not in services.
 
+## Frontend
+- Every delete (and other destructive action such as cancel) and sign out must ask first with the in-app dialog: `const confirm = useConfirm()` from `frontend/src/components/confirm.tsx`, then `if (await confirm({ title, message })) ...`. Never use the browser's `window.confirm()`. Apply this to every new entity.
+
 ## Project goal
 - Main product: FastAPI backend (`backend/`) giving RAG chat over `hr_docs/`.
 - APIs must be channel-agnostic so they can plug into a website chat, Microsoft Teams, etc.

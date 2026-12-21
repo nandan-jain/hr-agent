@@ -2,6 +2,7 @@ from uuid import UUID
 
 from fastapi import HTTPException, status
 
+from app.constants import CLOSED_TICKET, IT_ROLE, TICKETS_MANAGE
 from app.models import Ticket, User
 from app.orm import Q
 from app.schemas import (
@@ -13,18 +14,16 @@ from app.schemas import (
     UploaderRead,
 )
 
-MANAGE = "tickets:manage"
-CLOSED = (TicketStatus.resolved, TicketStatus.cancelled)
 
 
 def _ensure_not_closed(ticket: Ticket) -> None:
-    if ticket.status in CLOSED:
+    if ticket.status in CLOSED_TICKET:
         raise HTTPException(status.HTTP_400_BAD_REQUEST, f"Ticket is already {ticket.status}")
 
 
 def _get_ticket_or_404(ticket_id: UUID, user: User) -> Ticket:
     qs = Ticket.objects.filter(id=ticket_id)
-    if MANAGE not in user.permissions:
+    if TICKETS_MANAGE not in user.permissions:
         qs = qs.filter(Q(created_by=user.id) | Q(assigned_to=user.id))
     ticket = qs.first()
     if ticket is None:
@@ -35,7 +34,7 @@ def _get_ticket_or_404(ticket_id: UUID, user: User) -> Ticket:
 def list_tickets(user: User) -> list[TicketRead]:
     """Ticket managers see all tickets; others see the ones they raised or are assigned."""
     qs = Ticket.objects.order_by("-created_at", "-id")
-    if MANAGE not in user.permissions:
+    if TICKETS_MANAGE not in user.permissions:
         qs = qs.filter(Q(created_by=user.id) | Q(assigned_to=user.id))
     return [TicketRead.model_validate(t) for t in qs]
 
@@ -52,15 +51,17 @@ def create_ticket(body: TicketCreate, user: User) -> TicketRead:
 
 
 def list_assignees() -> list[UploaderRead]:
-    users = User.objects.filter(is_active=True).order_by("full_name")
+    users = User.objects.filter(is_active=True, role__name=IT_ROLE).order_by("full_name")
     return [UploaderRead.model_validate(u) for u in users]
 
 
 def assign_ticket(ticket_id: UUID, body: TicketAssign, user: User) -> TicketRead:
     ticket = _get_ticket_or_404(ticket_id, user)
     _ensure_not_closed(ticket)
-    if not User.objects.filter(id=body.assignee_id, is_active=True).exists():
-        raise HTTPException(status.HTTP_400_BAD_REQUEST, "Unknown or inactive user")
+    if not User.objects.filter(id=body.assignee_id, is_active=True, role__name=IT_ROLE).exists():
+        raise HTTPException(
+            status.HTTP_400_BAD_REQUEST, "Tickets can only be assigned to active IT support users"
+        )
     ticket.assigned_to = body.assignee_id
     return TicketRead.model_validate(ticket.save())
 
@@ -68,7 +69,7 @@ def assign_ticket(ticket_id: UUID, body: TicketAssign, user: User) -> TicketRead
 def update_status(ticket_id: UUID, body: TicketStatusUpdate, user: User) -> TicketRead:
     """The assignee (or a ticket manager) moves the ticket to in progress or resolved."""
     ticket = _get_ticket_or_404(ticket_id, user)
-    if ticket.assigned_to != user.id and MANAGE not in user.permissions:
+    if ticket.assigned_to != user.id and TICKETS_MANAGE not in user.permissions:
         raise HTTPException(status.HTTP_403_FORBIDDEN, "Only the assignee can update the status")
     _ensure_not_closed(ticket)
     if ticket.assigned_to is None:

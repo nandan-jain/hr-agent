@@ -25,8 +25,9 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.com}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
       UPLOAD_DIR: /app/uploads
-      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
-      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openrouter/free}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
       EMBEDDING_CACHE_DIR: /app/models
     volumes:
       - ./hr_docs:/app/hr_docs:ro
@@ -39,6 +40,9 @@ services:
         condition: service_healthy
       qdrant:
         condition: service_started
+      ollama-pull:  # only when the ollama profile is on
+        condition: service_completed_successfully
+        required: false
     restart: unless-stopped
 
   postgres:
@@ -81,9 +85,39 @@ services:
       - qdrant_data:/qdrant/storage
     restart: unless-stopped
 
+  # Local LLM, only started with COMPOSE_PROFILES=ollama (see .env.example). CPU only.
+  ollama:
+    image: ollama/ollama:0.40.22
+    profiles: [ollama]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 60s  # during startup, check every 2s so ollama-pull starts quickly
+      start_interval: 2s
+    restart: unless-stopped
+
+  # Downloads LLM_MODEL into the ollama volume (only the first time takes long), then exits
+  ollama-pull:
+    image: ollama/ollama:0.40.22
+    profiles: [ollama]
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    command: ["pull", "${LLM_MODEL:-}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
 volumes:
   uploads:
   models:
   postgres_data:
   redis_data:
   qdrant_data:
+  ollama_data:

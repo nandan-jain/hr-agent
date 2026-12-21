@@ -2,8 +2,10 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { Footer, Logo } from "@/components/brand";
 import { Button, ErrorText, Field, inputClass } from "@/components/ui";
 import { useAuth } from "@/lib/auth";
+import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
 
 export default function LoginPage() {
   const { user, login } = useAuth();
@@ -31,14 +33,18 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex flex-1 items-center justify-center bg-neutral-50 px-4 dark:bg-neutral-950">
+    <div className="flex flex-1 flex-col bg-neutral-50 dark:bg-neutral-950">
+    <main className="flex flex-1 items-center justify-center px-4">
       <form
         onSubmit={onSubmit}
         className="w-full max-w-sm space-y-4 rounded-xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900"
       >
-        <div>
-          <h1 className="text-xl font-semibold">Sign in</h1>
-          <p className="text-sm text-neutral-500">HR document portal</p>
+        <div className="flex items-center gap-3">
+          <Logo size={40} />
+          <div>
+            <h1 className="text-xl font-semibold">Sign in to {APP_NAME}</h1>
+            <p className="text-sm text-neutral-500">{APP_TAGLINE}</p>
+          </div>
         </div>
         <ErrorText error={error} />
         <Field label="Email">
@@ -66,5 +72,7 @@ export default function LoginPage() {
         </Button>
       </form>
     </main>
+    <Footer />
+    </div>
   );
 }

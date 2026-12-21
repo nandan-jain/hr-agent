@@ -1,4 +1,6 @@
-# RAG
+# Workmate
+
+AI workplace assistant: chat over company documents, leave requests and IT tickets.
 
 | Folder      | What                                  |
 | ----------- | ------------------------------------- |

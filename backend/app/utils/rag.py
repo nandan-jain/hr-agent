@@ -2,6 +2,7 @@
 
 import json
 import re
+from datetime import date
 from functools import lru_cache
 from uuid import UUID
 
@@ -9,28 +10,21 @@ from fastapi import HTTPException, status
 from fastembed import TextEmbedding
 from langchain_core.documents import Document as LCDocument
 from langchain_core.embeddings import Embeddings
-from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
+from langchain_core.messages import (
+    AIMessage,
+    BaseMessage,
+    HumanMessage,
+    SystemMessage,
+    ToolMessage,
+)
 from langchain_openai import ChatOpenAI
 from langchain_qdrant import QdrantVectorStore
 from qdrant_client import QdrantClient, models
 
 from app.config import settings
+from app.constants import ROLES_KEY, SYSTEM_PROMPT
 from app.utils.chunker import build_context, chunk_parsed, get_highlights, parse_document
-
-ROLES_KEY = "metadata.roles"
-
-SYSTEM_PROMPT = """You are a friendly HR person replying to an employee's message in a chat.
-Write like you're texting a colleague: warm, natural, short (usually 2-4 sentences), in plain text.
-No markdown at all: no headings, bold, bullet lists or tables.
-Answer only from the policy excerpts below. If they don't contain the answer, say so casually and \
-suggest they reach out to HR directly.
-
-Every excerpt line starts with a tag like [c0.s1]. Right after each fact you use, add the tag of \
-the line it comes from, e.g. "You get 18 days of earned leave a year [c1.s0]." Cite only lines \
-that support what you say. The tags are removed before the employee sees your message.
-
-Policy excerpts:
-{context}"""
+from app.utils.llm_log import LLMLogger
 
 
 # --- Embeddings ---
@@ -117,40 +111,63 @@ async def retrieve(question: str, role: str) -> list[LCDocument]:
 
 # --- LLM ---
 def llm_configured() -> bool:
-    return bool(settings.openrouter_api_key)
+    return bool(settings.llm_base_url and settings.llm_model and settings.llm_api_key)
 
 
 def require_llm() -> None:
-    """Dependency: reject chat requests before they reach the service when no API key is set."""
+    """Dependency: reject chat requests before they reach the service when no LLM is set."""
     if not llm_configured():
         raise HTTPException(
-            status.HTTP_503_SERVICE_UNAVAILABLE, "Chat is not configured (OPENROUTER_API_KEY)"
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            "Chat is not configured (LLM_BASE_URL, LLM_MODEL, LLM_API_KEY)",
         )
 
 
 @lru_cache
 def chat_model() -> ChatOpenAI:
-    # OpenRouter speaks the OpenAI API, so LangChain's OpenAI client works with its base URL
+    # OpenRouter and Ollama both speak the OpenAI API, so one client works with either
     return ChatOpenAI(
-        model=settings.openrouter_model,
-        api_key=settings.openrouter_api_key,
-        base_url=settings.openrouter_base_url,
+        model=settings.llm_model,
+        api_key=settings.llm_api_key,
+        base_url=settings.llm_base_url,
         max_tokens=settings.chat_max_tokens,
         streaming=True,
+        callbacks=[LLMLogger()] if settings.llm_log_file else None,
     )
 
 
-def build_context_for(chunks: list[LCDocument]) -> tuple[str, dict[str, dict]]:
-    """Excerpts for the prompt, every line tagged [c{chunk}.s{unit}], and the tag map."""
-    return build_context([c.metadata for c in chunks])
+def build_context_for(chunks: list[LCDocument], start: int = 0) -> tuple[str, dict[str, dict]]:
+    """Excerpts for the model, every line tagged [c{chunk}.s{unit}], and the tag map."""
+    return build_context([c.metadata for c in chunks], start)
 
 
 def build_messages(
-    question: str, history: list[tuple[str, str]], context: str
+    question: str, history: list[tuple[str, str, list | None]]
 ) -> list[BaseMessage]:
-    messages: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT.format(context=context))]
-    for role, content in history:
-        messages.append(HumanMessage(content) if role == "user" else AIMessage(content))
+    """System prompt, earlier turns, then the question.
+
+    An earlier answer that used tools is replayed as the model first saw it: the tool calls,
+    their outputs, then the answer, so later turns know what was looked up and with what.
+    """
+    today = date.today().strftime("%A, %d %B %Y")
+    messages: list[BaseMessage] = [SystemMessage(SYSTEM_PROMPT.format(today=today))]
+    for role, content, tool_calls in history:
+        if role == "user":
+            messages.append(HumanMessage(content))
+            continue
+        if tool_calls:
+            messages.append(
+                AIMessage(
+                    "",
+                    tool_calls=[
+                        {"id": c["id"], "name": c["name"], "args": c["args"]} for c in tool_calls
+                    ],
+                )
+            )
+            messages += [
+                ToolMessage(c["output"], tool_call_id=c["id"], name=c["name"]) for c in tool_calls
+            ]
+        messages.append(AIMessage(content))
     messages.append(HumanMessage(question))
     return messages
 

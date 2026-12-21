@@ -4,6 +4,7 @@ from uuid import UUID
 
 from fastapi import HTTPException, UploadFile, status
 
+from app.constants import DOCUMENTS_WRITE
 from app.models import Document, Role, User
 from app.orm import Q, QuerySet
 from app.schemas import (
@@ -29,7 +30,7 @@ from app.utils.files import (
 def _visible(user: User) -> QuerySet[Document]:
     """Active documents the user may see. Managers see all; others only their role's."""
     qs = Document.objects.filter(deleted_at__isnull=True)
-    if "documents:write" in user.permissions:
+    if DOCUMENTS_WRITE in user.permissions:
         return qs
     return qs.filter(roles__id=user.role_id)
 

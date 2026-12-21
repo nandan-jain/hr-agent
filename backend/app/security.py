@@ -8,6 +8,16 @@ from fastapi.security import OAuth2PasswordBearer
 from pwdlib import PasswordHash
 
 from app.config import settings
+from app.constants import (
+    DOCUMENTS_READ,
+    DOCUMENTS_WRITE,
+    LEAVES_APPLY,
+    LEAVES_MANAGE,
+    ROLES_MANAGE,
+    TICKETS_MANAGE,
+    TICKETS_RAISE,
+    USERS_MANAGE,
+)
 from app.db import get_db
 from app.models import User
 
@@ -61,11 +71,11 @@ def require_permission(permission: str):
 
 # Reusable endpoint dependencies: `user: User = can_read_documents`
 authenticated = Depends(get_current_user)
-can_read_documents = Depends(require_permission("documents:read"))
-can_write_documents = Depends(require_permission("documents:write"))
-can_manage_roles = Depends(require_permission("roles:manage"))
-can_manage_users = Depends(require_permission("users:manage"))
-can_apply_leave = Depends(require_permission("leaves:apply"))
-can_manage_leaves = Depends(require_permission("leaves:manage"))
-can_raise_tickets = Depends(require_permission("tickets:raise"))
-can_manage_tickets = Depends(require_permission("tickets:manage"))
+can_read_documents = Depends(require_permission(DOCUMENTS_READ))
+can_write_documents = Depends(require_permission(DOCUMENTS_WRITE))
+can_manage_roles = Depends(require_permission(ROLES_MANAGE))
+can_manage_users = Depends(require_permission(USERS_MANAGE))
+can_apply_leave = Depends(require_permission(LEAVES_APPLY))
+can_manage_leaves = Depends(require_permission(LEAVES_MANAGE))
+can_raise_tickets = Depends(require_permission(TICKETS_RAISE))
+can_manage_tickets = Depends(require_permission(TICKETS_MANAGE))

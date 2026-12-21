@@ -5,15 +5,15 @@ from uuid import UUID
 
 from fastapi import HTTPException, status
 
+from app.constants import CHAT_TITLE_LENGTH, HISTORY_LIMIT, NEW_CHAT_TITLE
 from app.models import Chat, ChatMessage, User
 from app.orm import session_scope
 from app.schemas import ChatDetail, ChatMessageRead, ChatRead, ChatRequest
-from app.utils import rag
+from app.tools import ToolContext
+from app.utils import agent, rag
 
 log = logging.getLogger(__name__)
 
-NEW_CHAT_TITLE = "New chat"
-HISTORY_LIMIT = 20  # earlier messages sent to the LLM so a resumed chat keeps its context
 
 
 def _get_chat_or_404(chat_id: UUID, user: User) -> Chat:
@@ -53,40 +53,51 @@ def stream_reply(chat_id: UUID, user: User, body: ChatRequest) -> AsyncIterator[
     """
     chat = _get_chat_or_404(chat_id, user)
     recent = ChatMessage.objects.filter(chat_id=chat.id).order_by("-created_at", "-id")
-    history = [(m.role, m.content) for m in reversed(recent[0:HISTORY_LIMIT].all())]
+    history = [(m.role, m.content, m.tool_calls) for m in reversed(recent[0:HISTORY_LIMIT].all())]
 
     ChatMessage.objects.create(chat_id=chat.id, role="user", content=body.message)
     if chat.title == NEW_CHAT_TITLE:
-        chat.title = body.message[:80]
+        chat.title = body.message[:CHAT_TITLE_LENGTH]
     chat.updated_at = datetime.now(UTC)
     chat.save()
-    return _answer(chat.id, user.role.name, history, body.message)
+    return _answer(chat.id, user, history, body.message)
 
 
 async def _answer(
-    chat_id: UUID, role: str, history: list[tuple[str, str]], question: str
+    chat_id: UUID, user: User, history: list[tuple[str, str, list | None]], question: str
 ) -> AsyncIterator[str]:
     """Server-Sent Events: `token` events, then one `sources` event; or an `error` event.
 
-    The model cites excerpt lines with [c0.s1] tags; they are stripped from the streamed
-    text and turned into the `sources` (the cited passages) once the answer is complete.
+    The agent may call tools (e.g. search the policies) before it answers. It cites excerpt
+    lines with [c0.s1] tags; they are stripped from the streamed text and turned into the
+    `sources` (the cited passages) once the answer is complete.
     """
-    reply, raw, sources = "", "", None
+    reply, raw, sources, tool_calls = "", "", None, []
     try:
-        chunks = await rag.retrieve(question, role)
-        context, id_map = rag.build_context_for(chunks)
-        messages = rag.build_messages(question, history, context)
+        ctx = ToolContext(user=user)
         stripper = rag.CitationStripper()
-        async for chunk in rag.chat_model().astream(messages):
-            if chunk.text:
-                raw += chunk.text
-                if text := stripper.feed(chunk.text):
-                    reply += text
-                    yield rag.sse("token", {"text": text})
+        stream = agent.chat_agent().astream(
+            {"messages": rag.build_messages(question, history)},
+            # LangChain hands this same object to every tool as `runtime.context`
+            context=ctx,
+            config={"metadata": {"chat_id": str(chat_id)}},  # shown in the LLM log
+            stream_mode=["messages", "updates"],  # "updates" carry the tool calls and outputs
+        )
+        async for mode, data in stream:
+            if mode == "updates":
+                agent.collect_tool_calls(data, tool_calls)
+                continue
+            chunk, meta = data
+            if meta["langgraph_node"] != "model" or not chunk.text:
+                continue  # only the model's own text goes to the user
+            raw += chunk.text
+            if text := stripper.feed(chunk.text):
+                reply += text
+                yield rag.sse("token", {"text": text})
         if text := stripper.flush():
             reply += text
             yield rag.sse("token", {"text": text})
-        sources = rag.sources(raw, id_map, chunks)
+        sources = rag.sources(raw, ctx.id_map, ctx.chunks)
         yield rag.sse("sources", sources)
     except Exception:
         log.exception("Chat stream failed")
@@ -95,5 +106,9 @@ async def _answer(
         if reply:  # also keeps a partial answer if the client disconnects
             with session_scope():  # the request's DB session is closed by now
                 ChatMessage.objects.create(
-                    chat_id=chat_id, role="assistant", content=reply, sources=sources
+                    chat_id=chat_id,
+                    role="assistant",
+                    content=reply,
+                    sources=sources,
+                    tool_calls=tool_calls or None,
                 )
