@@ -8,6 +8,7 @@ from app.orm import session_scope
 from app.schemas import LeaveListParams, LeaveStatus
 from app.services import leaves as leave_service
 from app.tools.context import ToolContext
+from app.tools.leaves.helpers import NO_APPLY, describe_leave
 
 
 class LeaveStatusArgs(BaseModel):
@@ -28,17 +29,17 @@ def leave_status(
     status: LeaveStatus | None = None,
 ) -> str:
     """The employee's own leave requests (dates, status) and/or leave balance (days left
-    per leave type this leave year)."""
+    per leave type this leave year). The leave_id is only for calling cancel_leave; never show
+    it to the employee."""
     user = runtime.context.user
     if LEAVES_APPLY not in user.permissions:
-        return "This employee can't apply for leave."
+        return NO_APPLY
     parts = []
     with session_scope():  # the request's DB session is closed by now
         if show in ("requests", "both"):
             leaves = leave_service.list_leaves(LeaveListParams(status=status), user)
             lines = [
-                f"- {lv.leave_type} leave, {lv.start_date:%d %b %Y} to {lv.end_date:%d %b %Y} "
-                f"({lv.days} day(s)): {lv.status}" + (f". Reason: {lv.reason}" if lv.reason else "")
+                f"- [leave_id: {lv.id}] {describe_leave(lv)}"
                 for lv in leaves[:STATUS_RESULTS_LIMIT]
             ]
             parts.append("Leave requests, newest first:\n" + ("\n".join(lines) or "None"))
